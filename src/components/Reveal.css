@@ -1,0 +1,15 @@
+/* Grundzustand ist immer sichtbar. Erst der IntersectionObserver setzt
+   .reveal--in und spielt das Einblenden ab; ohne ihn fehlt nur die Bewegung. */
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .reveal--in {
+        animation: reveal 600ms var(--ease-out) backwards;
+        animation-delay: calc(var(--index, 0) * 80ms);
+    }
+}

@@ -1,0 +1,16 @@
+.strength {
+    padding-block: clamp(4.5rem, 10vw, 8.5rem);
+    background: var(--color-bg-subtle);
+    border-block: var(--border);
+}
+
+.strength__text {
+    max-width: 32em;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 3.3vw, 2.6rem);
+    line-height: 1.26;
+    letter-spacing: -0.015em;
+    word-spacing: 0.04em;
+    color: var(--color-ink);
+    text-wrap: pretty;
+}

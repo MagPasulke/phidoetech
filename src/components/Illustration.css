@@ -1,0 +1,33 @@
+.illustration {
+    width: 100%;
+    height: auto;
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.illustration__shape {
+    stroke: none;
+}
+
+.illustration__shape--blue {
+    fill: var(--color-blue-bg);
+}
+
+.illustration__shape--yellow {
+    fill: var(--color-yellow-bg);
+}
+
+.illustration__shape--green {
+    fill: var(--color-green-bg);
+}
+
+.illustration__sheet {
+    fill: var(--color-surface);
+}
+
+.illustration__fine {
+    stroke-width: 1.25;
+}

@@ -2,6 +2,9 @@ export const translations = {
     de: {
         langButton: 'EN',
         langButtonAria: 'Switch to English',
+        brand: 'Developer & Architect',
+        homeAria: 'Zur Startseite',
+        navAria: 'Hauptnavigation',
         nav: {
             offerings: 'Mein Beitrag',
             career: 'Werdegang',
@@ -68,6 +71,7 @@ export const translations = {
         career: {
             eyebrow: 'Erfahrung im anspruchsvollen Automotive- & Beratungsumfeld',
             heading: 'Werdegang',
+            educationLabel: 'Ausbildung',
             stations: [
                 {
                     period: '2015 – 2022',
@@ -112,7 +116,8 @@ export const translations = {
                 }
             ],
             meta: [
-                'M.Sc. Business Information Technology, HTWG Konstanz · B.Eng. Wirtschaftsingenieurwesen, DHBW Stuttgart'
+                'M.Sc. Business Information Technology, HTWG Konstanz',
+                'B.Eng. Wirtschaftsingenieurwesen, DHBW Stuttgart'
             ]
         },
         blogs: {
@@ -128,7 +133,8 @@ export const translations = {
             body:
                 'Sie planen ein S/4HANA-Projekt, eine BTP-Erweiterung oder suchen Unterstützung bei Ihrer Clean-Core-Strategie? Ich freue mich auf Ihre Nachricht.',
             cta: 'E-Mail schreiben',
-            linkedin: 'LinkedIn'
+            linkedin: 'LinkedIn',
+            github: 'GitHub'
         },
         impressum: {
             eyebrow: 'Rechtliches',
@@ -146,6 +152,9 @@ export const translations = {
     en: {
         langButton: 'DE',
         langButtonAria: 'Zu Deutsch wechseln',
+        brand: 'Developer & Architect',
+        homeAria: 'Home',
+        navAria: 'Main navigation',
         nav: {
             offerings: 'How I contribute',
             career: 'Career',
@@ -212,6 +221,7 @@ export const translations = {
         career: {
             eyebrow: 'Experience in demanding automotive & consulting environments',
             heading: 'Career',
+            educationLabel: 'Education',
             stations: [
                 {
                     period: '2015 – 2022',
@@ -256,7 +266,8 @@ export const translations = {
                 }
             ],
             meta: [
-                'M.Sc. Business Information Technology, HTWG Konstanz · B.Eng. Industrial Engineering, DHBW Stuttgart'
+                'M.Sc. Business Information Technology, HTWG Konstanz',
+                'B.Eng. Industrial Engineering, DHBW Stuttgart'
             ]
         },
         blogs: {
@@ -272,7 +283,8 @@ export const translations = {
             body:
                 'Planning an S/4HANA project, a BTP extension, or looking for support with your Clean Core strategy? I look forward to hearing from you.',
             cta: 'Write an email',
-            linkedin: 'LinkedIn'
+            linkedin: 'LinkedIn',
+            github: 'GitHub'
         },
         impressum: {
             eyebrow: 'Legal',

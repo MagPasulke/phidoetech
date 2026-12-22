@@ -1,126 +1,78 @@
-.pillars__grid {
+/* Drei Tätigkeiten, drei Stufen: von der Architektur hinunter zur Codezeile */
+.pillars__heading {
+    font-size: var(--text-display);
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.pillars__heading span {
+    display: block;
+}
+
+.pillars__heading span:nth-child(2) {
+    margin-left: 0.9em;
+}
+
+.pillars__heading span:nth-child(3) {
+    margin-left: 1.8em;
+}
+
+.pillars__list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.6rem;
-    margin-top: 3rem;
+    gap: clamp(4rem, 8vw, 7rem);
 }
 
-.pillar-card {
-    position: relative;
-    background: var(--color-bg);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-lg);
-    padding: 2.4rem 2.2rem;
-    box-shadow: var(--shadow-card);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-    overflow: hidden;
-}
-
-.pillar-card::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 4px;
-}
-
-.pillar-card--accent::before {
-    background: var(--color-accent);
-}
-
-.pillar-card--teal::before {
-    background: var(--color-teal);
-}
-
-.pillar-card--gold::before {
-    background: var(--color-gold);
-}
-
-.pillar-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-card-hover);
-}
-
-.pillar-card__icon {
-    display: flex;
+.pillar {
     align-items: center;
-    justify-content: center;
-    width: 54px;
-    height: 54px;
+}
+
+.pillar__drawing {
+    grid-column: 1 / span 6;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border: var(--border);
     border-radius: var(--radius-md);
-    margin-bottom: 1.4rem;
-    font-size: 1.5rem;
+    background-color: var(--color-surface);
 }
 
-.pillar-card--accent .pillar-card__icon {
-    background: rgba(10, 110, 209, 0.1);
-    color: var(--color-accent);
+.pillar__content {
+    grid-column: 7 / -1;
+    padding-left: clamp(0rem, 3vw, 2.5rem);
 }
 
-.pillar-card--teal .pillar-card__icon {
-    background: rgba(10, 138, 125, 0.1);
-    color: var(--color-teal);
+.pillar__title {
+    margin-top: 1.25rem;
+    font-size: var(--text-h3);
 }
 
-.pillar-card--gold .pillar-card__icon {
-    background: rgba(177, 43, 40, 0.1);
-    color: var(--color-gold);
+.pillar__intro {
+    margin-top: 0.85rem;
+    max-width: 40ch;
+    font-size: 1.1875rem;
+    line-height: 1.5;
 }
 
-.pillar-card__badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-ink-soft);
-    margin-bottom: 0.5rem;
+.pillar__items {
+    margin-top: 1.75rem;
 }
 
-.pillar-card__title {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
+.pillar__items li {
+    padding-block: 0.8rem;
+    border-top: var(--border);
+    line-height: 1.5;
 }
 
-.pillar-card__intro {
-    color: var(--color-ink-soft);
-    margin-bottom: 1.6rem;
-}
+@media (max-width: 640px) {
+    .pillar__drawing,
+    .pillar__content {
+        grid-column: 1 / -1;
+        padding-left: 0;
+    }
 
-.pillar-card__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.85rem;
-}
+    .pillar__drawing {
+        padding: 1rem;
+    }
 
-.pillar-card__list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-    font-size: 0.98rem;
-}
-
-.pillar-card__check {
-    flex-shrink: 0;
-    margin-top: 0.15rem;
-    font-size: 1rem;
-}
-
-.pillar-card--accent .pillar-card__check {
-    color: var(--color-accent);
-}
-
-.pillar-card--teal .pillar-card__check {
-    color: var(--color-teal);
-}
-
-.pillar-card--gold .pillar-card__check {
-    color: var(--color-gold);
-}
-
-@media (max-width: 860px) {
-    .pillars__grid {
-        grid-template-columns: 1fr;
+    .pillar__content {
+        margin-top: 1.75rem;
     }
 }

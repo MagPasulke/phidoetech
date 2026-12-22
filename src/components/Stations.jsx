@@ -1,71 +1,87 @@
-import { Icon } from '@ui5/webcomponents-react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import Icon from './Icon.jsx';
+import Reveal from './Reveal.jsx';
 import './Stations.css';
 
-// Reihenfolge = Reihenfolge der Stationen: Bosch, cbs, Porsche, Freiberuflich.
-const ACCENTS = ['accent', 'teal', 'gold', 'accent'];
-const META_ICONS = ['education'];
+// Kalenderjahre je Station, Reihenfolge wie in translations.js:
+// Bosch, cbs, Porsche, freiberuflich (läuft bis heute).
+const CURRENT_YEAR = new Date().getFullYear();
+const SPANS = [
+    [2015, 2022],
+    [2023, 2023],
+    [2023, 2026],
+    [2026, CURRENT_YEAR]
+];
+const FIRST_YEAR = SPANS[0][0];
+const YEARS = Array.from({ length: CURRENT_YEAR - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
 
 export default function Stations() {
     const { t } = useLanguage();
+    // Aktuelle Station zuerst
+    const stations = t.career.stations
+        .map((station, i) => ({ ...station, span: SPANS[i] }))
+        .reverse();
 
     return (
         <section className="section stations" id="career">
             <div className="container">
-                <span className="eyebrow">{t.career.eyebrow}</span>
-                <h2 className="section-heading">{t.career.heading}</h2>
+                <Reveal className="grid section-head">
+                    <p className="meta section-head__note">{t.career.eyebrow}</p>
+                    <h2 className="section-heading section-head__body">{t.career.heading}</h2>
+                </Reveal>
 
-                <ol className="stations__grid">
-                    {t.career.stations.map((station, index) => (
-                        <StationCard
-                            key={station.company}
-                            data={station}
-                            accent={ACCENTS[index]}
-                        />
+                <ol className="stations__list" reversed>
+                    {stations.map((station) => (
+                        <Station key={station.company} data={station} />
                     ))}
                 </ol>
 
-                <ul className="stations__meta">
-                    {t.career.meta.map((text, index) => (
-                        <li key={text}>
-                            <Icon
-                                name={META_ICONS[index]}
-                                className="stations__meta-icon"
-                            />
-                            <span>{text}</span>
-                        </li>
-                    ))}
-                </ul>
+                <Reveal className="grid station stations__education">
+                    <p className="meta stations__education-label">
+                        <Icon name="graduation-cap" />
+                        {t.career.educationLabel}
+                    </p>
+                    <ul className="stations__degrees">
+                        {t.career.meta.map((text) => (
+                            <li key={text}>{text}</li>
+                        ))}
+                    </ul>
+                </Reveal>
             </div>
         </section>
     );
 }
 
-function StationCard({ data, accent }) {
-    const current = Boolean(data.now);
+function Station({ data }) {
+    const [from, to] = data.span;
 
     return (
-        <li
-            className={`station station--${accent}${current ? ' station--current' : ''}`}
-        >
-            <span className="station__rail">
-                <span className="station__dot" />
-            </span>
-
-            <article className="station-card">
-                {current && <span className="station-card__now">{data.now}</span>}
-                <span className="station-card__period">{data.period}</span>
-                <h3 className="station-card__company">{data.company}</h3>
-                <p className="station-card__role">{data.role}</p>
-                <ul className="station-card__list">
-                    {data.items.map((item) => (
-                        <li key={item}>
-                            <Icon name="accept" className="station-card__check" />
-                            <span>{item}</span>
-                        </li>
+        <Reveal as="li" className="grid station">
+            <div className="station__time">
+                <p className="meta station__period">
+                    {data.period}
+                    {data.now && <span className="tag tag--green">{data.now}</span>}
+                </p>
+                <div className="station__years" aria-hidden="true">
+                    {YEARS.map((year) => (
+                        <span
+                            key={year}
+                            className={`station__year${year >= from && year <= to ? ' station__year--active' : ''}`}
+                        />
                     ))}
-                </ul>
-            </article>
-        </li>
+                </div>
+            </div>
+
+            <div className="station__who">
+                <h3 className="station__company">{data.company}</h3>
+                <p className="station__role">{data.role}</p>
+            </div>
+
+            <ul className="station__items">
+                {data.items.map((item) => (
+                    <li key={item}>{item}</li>
+                ))}
+            </ul>
+        </Reveal>
     );
 }
