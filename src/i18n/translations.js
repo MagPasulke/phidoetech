@@ -58,7 +58,7 @@ export const translations = {
                 badge: 'Hands-on Development',
                 title: 'Ich entwickle',
                 intro:
-                    'Modern, clean und cloud-ready – von der Schnittstelle bis zur fertigen Fiori-App.',
+                    'Modern, clean und cloud-ready – von der Schnittstelle bis zur fertigen App oder Agent.',
                 items: [
                     'Moderne ABAP (RAP) & BTP CAP (Node.js) Entwicklung',
                     'Interface Design & Development (OData, MQTT, SOAP, IDoc/ALE, Event Driven)',
@@ -217,7 +217,7 @@ export const translations = {
                 badge: 'Hands-on Development',
                 title: 'I develop',
                 intro:
-                    'Modern, clean and cloud-ready – from the interface to the finished Fiori app.',
+                    'Modern, clean and cloud-ready – from the interface to the finished app or agent.',
                 items: [
                     'Modern ABAP (RAP) & BTP CAP (Node.js) development',
                     'Interface design & development (OData, MQTT, SOAP, IDoc/ALE, event-driven)',
