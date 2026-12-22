@@ -85,7 +85,10 @@ Gestaltungsregeln nur dort pflegen, nicht hier. `minimalist-ui` stammt von Dritt
 
 - **Dev-Server:** `npm run dev` — **Build:** `npm run build` — **Preview:** `npm run preview`.
 - Nach Änderungen den Build grün halten (`npm run build`) bevor committet wird.
-- **Commits:** kurze, präzise Messages, gern mit Scope-Präfix (`feat(hero):`, `content:`, `fix:`), Bulletpoints für Details.
+- **Commits:** immer nach [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <beschreibung>`, Scope optional. Kurz und präzise, Bulletpoints für Details im Body.
+  - Typen: `feat`, `fix`, `content` (Texte, Blogartikel), `docs`, `style`, `refactor`, `perf`, `build`, `ci`, `chore`
+  - Beispiele: `feat(hero): add portrait`, `content(blogs): add article on CAP flows`
+- **PR-Titel:** gleiches Format. PRs werden per Squash gemergt, der PR-Titel wird zur Commit-Message auf `main`.
 - **Branches:** Feature-Arbeit auf `feat/<thema>`, Default-Branch ist `main`.
 - Keine `dist/` oder `node_modules/` committen (siehe `.gitignore`).
 
