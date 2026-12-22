@@ -63,7 +63,7 @@ Guiding feeling: **a well-set printed document — quiet, precise, generous whit
 
 ### 1.5 Imagery & icons
 
-- **Portrait:** desaturated with a warm tone, `12px` radius, beige panel offset to the bottom right. Not circular.
+- **Portrait:** natural color, gently muted with a warm tone (web: `grayscale(0.35) sepia(0.06) contrast(1.02)`). Skin must look alive, never grey, yellowish or orange; no near black-and-white. `12px` radius, beige panel offset to the bottom right. Not circular.
 - **Drawings:** own black line drawings with one pastel shape. They must express the content (layers = architecture, wave turning into square signal = translation, braces = code).
 - **Icons:** Phosphor Bold, used sparingly. Brand marks for LinkedIn and GitHub.
 - No stock photos, placeholders, emojis, faux OS windows or decorative `<kbd>` elements.
