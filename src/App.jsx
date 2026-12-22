@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ThemeProvider } from '@ui5/webcomponents-react';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Pillars from './components/Pillars.jsx';
 import Stations from './components/Stations.jsx';
+import Strength from './components/Strength.jsx';
 import Blogs from './components/Blogs.jsx';
 import Contact from './components/Contact.jsx';
 import Impressum from './components/Impressum.jsx';
@@ -34,19 +34,28 @@ export default function App() {
     const isImpressum = route === '/impressum';
 
     useEffect(() => {
-        // Beim Direktaufruf eines Ankerlinks (z. B. /#career) den Sprung nicht überschreiben.
-        if (window.location.hash && !window.location.hash.startsWith('#/')) return;
-        window.scrollTo(0, 0);
+        // Anker selbst anspringen: Beim Direktaufruf (/#career) und beim Wechsel aus dem
+        // Impressum gibt es das Ziel erst nach dem Rendern, der Browser findet es nicht.
+        const { hash } = window.location;
+        const target =
+            hash && !hash.startsWith('#/') ? document.getElementById(hash.slice(1)) : null;
+
+        if (target) {
+            target.scrollIntoView({ behavior: 'instant' });
+        } else {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
     }, [isImpressum]);
 
     return (
-        <ThemeProvider>
+        <>
             <Header />
             {isImpressum ? (
                 <Impressum />
             ) : (
                 <main>
                     <Hero />
+                    <Strength />
                     <Pillars />
                     <Stations />
                     <Blogs />
@@ -54,6 +63,6 @@ export default function App() {
                 </main>
             )}
             <Footer />
-        </ThemeProvider>
+        </>
     );
 }

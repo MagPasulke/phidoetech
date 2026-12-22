@@ -6,39 +6,47 @@ Guidelines für die Entwicklung an dieser Homepage. Diese Datei richtet sich an 
 
 Statische Single-Page-Homepage für einen freiberuflichen SAP-Softwareentwickler & -Architekten.
 Gehostet über **GitHub Pages** mit eigener Domain. Zweisprachig (Deutsch/Englisch), umschaltbar per Button.
-Ziel: hochwertiger, moderner Auftritt im **SAP-Fiori-Look** mit **Porsche-Design**-Typografie.
+Ziel: hochwertiger, ruhiger Auftritt im **minimalistischen Editorial-Stil** (warmes Monochrom, Serifen-Überschriften, sparsame Pastelltöne).
 
 ## Tech-Stack
 
 - **Build:** Vite 8 (`vite.config.js`, `base: '/'` wegen Custom Domain)
 - **UI:** React 19 (function components + hooks, keine Klassen)
-- **Komponentenbibliothek:** `@ui5/webcomponents-react` (Fiori Look & Feel), Icons on-demand aus `@ui5/webcomponents-icons`
+- **Komponentenbibliothek:** keine, nur eigene Komponenten
+- **Schriften:** Newsreader, Geist, Geist Mono (OFL), selbst gehostet in `src/assets/fonts/`
+- **Icons:** Phosphor (Bold, MIT) als Inline-SVG in `Icon.jsx`
 - **Styling:** plain CSS pro Komponente + globale Design-Tokens (kein CSS-Framework, kein CSS-in-JS)
 - **i18n:** eigener React-Context, keine externe Library
 
 ## Projektstruktur
 
 ```
-index.html                     Einstiegspunkt, Meta/SEO
+index.html                     Einstiegspunkt, Meta/SEO, Favicon, Font-Preload
 vite.config.js                 Vite-Konfiguration
+public/                        CNAME, favicon.svg
 src/
-  main.jsx                     Root-Render, lädt UI5 Assets + benötigte Icons, LanguageProvider
-  App.jsx                      Seitengerüst: ThemeProvider + Section-Reihenfolge
+  main.jsx                     Root-Render, globale Styles, LanguageProvider
+  App.jsx                      Seitengerüst: Routing, Ankersprünge, Section-Reihenfolge
   i18n/
     LanguageContext.jsx        LanguageProvider + useLanguage()-Hook, Default-Sprache 'de'
-    translations.js            ALLE Texte (de/en) — Single Source of Truth für Inhalte
-  components/
-    Header.jsx  + .css         Sticky-Nav, Marke, Ankerlinks, Sprach-Toggle
-    Hero.jsx     + .css        Full-Height-Hero: Text links, Porträt + Stärke rechts
-    Pillars.jsx  + .css        Die drei Schwerpunkte (Konzipieren / Übersetzen / Entwickeln)
-    Stations.jsx + .css        Werdegang als horizontale Timeline (Bosch, cbs, Porsche, freiberuflich)
-    Blogs.jsx    + .css        LinkedIn-Artikel als Karten mit Themenfilter
-    Contact.jsx  + .css        CTA (E-Mail) + Social-Links (LinkedIn, GitHub)
-    Impressum.jsx+ .css        Eigene Seite unter der Hash-Route #/impressum
-    Footer.jsx   + .css        Marke + Copyright
+    translations.js            ALLE Texte (de/en) + Blogartikel, Single Source of Truth
+  components/                  je .jsx + .css, in Seitenreihenfolge
+    Header                     Sticky-Nav, Marke, Ankerlinks, Sprach-Toggle
+    Hero                       Überschrift über volle Breite, Fakten links, Porträt rechts
+    Strength                   Meine Stärke: Aussage links, drei Stufen rechts
+    Pillars                    Drei Schwerpunkte mit je einer Zeichnung
+    Stations                   Werdegang als Register, neueste Station zuerst, mit Jahresleiste
+    Blogs                      LinkedIn-Artikel als Liste mit Themenfilter
+    Contact                    CTA (E-Mail) + Social-Links (LinkedIn, GitHub)
+    Footer                     Marke, Copyright, Impressum-Link
+    Impressum                  Eigene Seite unter der Hash-Route #/impressum
+    Icon                       Inline-SVG-Icons (Phosphor + Markenzeichen)
+    Illustration               Eigene Strichzeichnungen zu den Schwerpunkten
+    Reveal                     Einblenden beim Scrollen
   styles/
-    global.css                 Design-Tokens, Reset, Typografie, .container/.section-Utilities
+    global.css                 @font-face, Design-Tokens, Reset, Utilities
   assets/
+    fonts/                     woff2-Dateien + OFL-Lizenztexte
     portrait.jpeg              Porträtbild
 ```
 
@@ -46,30 +54,25 @@ src/
 
 - **Eine Komponente = ein Ordnerpaar** `ComponentName.jsx` + `ComponentName.css`. CSS wird oben in der `.jsx` importiert.
 - Komponenten sind **PascalCase**, benannte Datei = Default-Export.
-- CSS-Klassen folgen **BEM-ähnlich**: `block`, `block__element`, `block--modifier` (z. B. `hero__title`, `pillar-card--gold`).
-- **Neue Icons** immer explizit in `main.jsx` importieren (`@ui5/webcomponents-icons/dist/<name>.js`), sonst rendern sie nicht.
+- CSS-Klassen folgen **BEM-ähnlich**: `block`, `block__element`, `block--modifier` (z. B. `hero__title`, `station__year--active`).
+- **Neue Icons** als Phosphor-Bold-Pfad in `Icon.jsx` ergänzen und per `<Icon name="…" />` nutzen. Kein Icon-Paket installieren.
+- **Neue Station:** Kalenderjahre auch in `SPANS` (`Stations.jsx`) ergänzen, gleiche Reihenfolge wie in `translations.js`.
+- **Neuer Blog-Tag:** Farbe in `TONES` (`Blogs.jsx`) zuordnen.
 - Keine neuen Dependencies ohne Not — Stack bewusst schlank halten.
 
 ## Inhalte & i18n
 
 - **Niemals Texte in Komponenten hardcoden.** Alle sichtbaren Strings gehören nach `translations.js` unter `de` und `en` — beide Sprachen immer parallel pflegen.
-- Struktur der Übersetzungen spiegelt die Sektionen (`nav`, `hero`, `pillars`, `career`, `blogs`, `contact`, `impressum`, `footer`).
-- Aufzählungen/Listen als Arrays (`hero.modules`, `hero.stats`, `pillars.*.items`, `career.stations`) und im JSX per `.map()` rendern.
+- Struktur der Übersetzungen spiegelt die Sektionen (`nav`, `hero`, `strength`, `pillars`, `career`, `blogs`, `contact`, `impressum`, `footer`).
+- Aufzählungen/Listen als Arrays (`hero.modules`, `hero.stats`, `strength.steps`, `pillars.*.items`, `career.stations`) und im JSX per `.map()` rendern.
 - Zugriff im Component: `const { t } = useLanguage();` → `t.hero.lead`.
 - Default-Sprache ist **Deutsch** (`getInitialLang` in `LanguageContext.jsx`).
 
 ## Styling & Design
 
-- **Design-Tokens** aus `:root` in `global.css` verwenden — keine Magic-Numbers/Hex-Werte in Komponenten:
-  - Farben: `--color-ink`, `--color-ink-soft`, `--color-bg`, `--color-bg-subtle`, `--color-bg-dark`, `--color-line`
-  - Akzente: `--color-accent` (Fiori-Blau `#0a6ed1`), `--color-gold` (Porsche-Rot `#b12b28`, sekundär, sparsam)
-  - Radius: `--radius-md`, `--radius-lg`; Schatten: `--shadow-card`, `--shadow-card-hover`
-  - Layout: `--maxw` (1180px), `--space-section`
-- **Typografie:** `--pds-font` (Porsche Next → Fallback SAP „72" → System). Keine anderen Fonts einführen.
-- **Responsivität:** `clamp()` für fluide Font-Größen/Abstände; Mobile-Breakpoints per `@media (max-width: 820px)`.
-- **Utilities:** `.container` (zentriert, max-width) und `.section` (vertikales Padding) wiederverwenden.
-- **Bewegung:** dezente Transitions (`0.18s–0.22s ease`), `prefers-reduced-motion` respektieren.
-- Look bleibt **clean, luftig, hochwertig** — Weißraum vor Dichte, klare Lesehierarchie.
+Vor jeder Änderung an Aussehen, Layout oder CSS den Skill `pd-corp-design` laden (`.agents/skills/pd-corp-design/SKILL.md`). Dort stehen alle Gestaltungsregeln, Tokens, Utilities, Breakpoints und Vorgaben zu Bewegung und Barrierefreiheit. Er baut auf `minimalist-ui` auf und hat bei Widersprüchen Vorrang.
+
+Gestaltungsregeln nur dort pflegen, nicht hier. `minimalist-ui` stammt von Dritten und bleibt unverändert.
 
 ## Tonfall (Content)
 
@@ -94,6 +97,6 @@ src/
 ## Do / Don't
 
 - ✅ Neue Sektion = neues Komponentenpaar + Eintrag in `App.jsx` + Texte in `translations.js` (de/en).
-- ✅ Farben/Abstände über Tokens, Icons in `main.jsx` registrieren.
-- ❌ Keine hardcodierten Texte, keine Inline-Styles für Wiederverwendbares, keine zusätzlichen UI-Frameworks.
+- ✅ Vor UI-Änderungen `pd-corp-design` laden.
+- ❌ Keine hardcodierten Texte, keine Inline-Styles für Wiederverwendbares, keine UI-Frameworks (auch kein UI5).
 - ❌ Keine Über-Abstraktion — die Seite ist bewusst einfach und statisch.

@@ -1,92 +1,75 @@
-import { useMemo, useState } from 'react';
-import { Icon } from '@ui5/webcomponents-react';
+import { useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { blogPosts } from '../i18n/translations.js';
+import Icon from './Icon.jsx';
+import Reveal from './Reveal.jsx';
 import './Blogs.css';
 
 const ALL = '__all__';
+const TONES = { CAP: 'blue', BTP: 'green', AI: 'yellow', ABAP: 'red' };
+const TAGS = [...new Set(blogPosts.flatMap((post) => post.tags))];
+
+const postsFor = (filter) =>
+    filter === ALL ? blogPosts : blogPosts.filter((post) => post.tags.includes(filter));
 
 export default function Blogs() {
     const { t } = useLanguage();
     const [active, setActive] = useState(ALL);
 
-    const tags = useMemo(() => {
-        const seen = [];
-        blogPosts.forEach((post) => {
-            post.tags.forEach((tag) => {
-                if (!seen.includes(tag)) seen.push(tag);
-            });
-        });
-        return seen;
-    }, []);
-
-    const visible =
-        active === ALL
-            ? blogPosts
-            : blogPosts.filter((post) => post.tags.includes(active));
-
     return (
         <section className="section blogs" id="blogs">
             <div className="container">
-                <span className="eyebrow">{t.blogs.eyebrow}</span>
-                <h2 className="section-heading">{t.blogs.heading}</h2>
-                <p className="section-sub">{t.blogs.subheading}</p>
+                <Reveal className="grid section-head">
+                    <p className="meta section-head__note">{t.blogs.eyebrow}</p>
+                    <div className="section-head__body">
+                        <h2 className="section-heading">{t.blogs.heading}</h2>
+                        <p className="section-sub">{t.blogs.subheading}</p>
+                    </div>
+                </Reveal>
 
-                <div
-                    className="blogs__filter"
-                    role="toolbar"
-                    aria-label={t.blogs.filterLabel}
-                >
-                    <button
-                        type="button"
-                        className={`blogs__chip${active === ALL ? ' blogs__chip--active' : ''}`}
-                        aria-pressed={active === ALL}
-                        onClick={() => setActive(ALL)}
-                    >
-                        {t.blogs.filterAll}
-                    </button>
-                    {tags.map((tag) => (
+                <div className="blogs__filter" role="group" aria-label={t.blogs.filterLabel}>
+                    {[ALL, ...TAGS].map((filter) => (
                         <button
-                            key={tag}
+                            key={filter}
                             type="button"
-                            className={`blogs__chip${active === tag ? ' blogs__chip--active' : ''}`}
-                            aria-pressed={active === tag}
-                            onClick={() => setActive(tag)}
+                            className={`blogs__option${active === filter ? ' blogs__option--active' : ''}`}
+                            aria-pressed={active === filter}
+                            onClick={() => setActive(filter)}
                         >
-                            {tag}
+                            {filter === ALL ? t.blogs.filterAll : filter}{' '}
+                            <span className="blogs__count">{postsFor(filter).length}</span>
                         </button>
                     ))}
                 </div>
 
-                <div className="blogs__grid">
-                    {visible.map((post) => (
-                        <BlogCard key={post.url + post.title} post={post} cta={t.blogs.readCta} />
+                <ul className="blogs__list">
+                    {postsFor(active).map((post) => (
+                        <Reveal as="li" key={post.url}>
+                            <BlogEntry post={post} cta={t.blogs.readCta} />
+                        </Reveal>
                     ))}
-                </div>
+                </ul>
             </div>
         </section>
     );
 }
 
-function BlogCard({ post, cta }) {
+function BlogEntry({ post, cta }) {
     return (
-        <a
-            className="blog-card"
-            href={post.url}
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            <ul className="blog-card__tags">
+        <a className="blog-entry" href={post.url} target="_blank" rel="noopener noreferrer">
+            <h3 className="blog-entry__title" lang="en">
+                {post.title}
+            </h3>
+            <ul className="blog-entry__tags">
                 {post.tags.map((tag) => (
-                    <li key={tag} className="blog-card__tag">
+                    <li key={tag} className={`tag tag--${TONES[tag]}`}>
                         {tag}
                     </li>
                 ))}
             </ul>
-            <h3 className="blog-card__title">{post.title}</h3>
-            <span className="blog-card__cta">
+            <span className="blog-entry__cta">
                 {cta}
-                <Icon name="slim-arrow-right" className="blog-card__arrow" />
+                <Icon name="arrow-up-right" />
             </span>
         </a>
     );

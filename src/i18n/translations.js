@@ -2,6 +2,9 @@ export const translations = {
     de: {
         langButton: 'EN',
         langButtonAria: 'Switch to English',
+        brand: 'Developer & Architect',
+        homeAria: 'Zur Startseite',
+        navAria: 'Hauptnavigation',
         nav: {
             offerings: 'Mein Beitrag',
             career: 'Werdegang',
@@ -16,8 +19,6 @@ export const translations = {
                 'Lösungsarchitekturen für Business-Anwendungen auf S/4HANA und der SAP Business Technology Platform (BTP).',
             modulesLabel: 'Funktionales Wissen',
             modules: ['WM', 'EWM', 'IM', 'SD'],
-            strength:
-                'Meine Stärke ist Vielseitigkeit über Rollen und Abstraktionsebenen hinweg: von Hands-on-Entwicklung über die Leitung von Entwicklungs- und Architekturprojekten bis zum Mentoring – tiefes technisches Know-how gepaart mit der Fähigkeit, Teams auf Augenhöhe zu führen.',
             ctaPrimary: 'Zusammenarbeit anfragen',
             ctaSecondary: 'Angebot entdecken',
             portraitAlt: 'Porträtfoto – SAP Developer & Solutions Architect',
@@ -30,7 +31,7 @@ export const translations = {
         pillars: {
             heading: 'Konzipieren. Übersetzen. Entwickeln.',
             subheading:
-                'Vielseitigkeit über Rollen und Abstraktionsebenen hinweg: von der Architektur bis zur Codezeile.',
+                'Von der Architektur bis zur Codezeile.',
             architect: {
                 badge: 'Architektur & Projektleitung',
                 title: 'Ich konzipiere',
@@ -57,7 +58,7 @@ export const translations = {
                 badge: 'Hands-on Development',
                 title: 'Ich entwickle',
                 intro:
-                    'Modern, clean und cloud-ready – von der Schnittstelle bis zur fertigen Fiori-App.',
+                    'Modern, clean und cloud-ready – von der Schnittstelle bis zur fertigen App oder zum Agenten.',
                 items: [
                     'Moderne ABAP (RAP) & BTP CAP (Node.js) Entwicklung',
                     'Interface Design & Development (OData, MQTT, SOAP, IDoc/ALE, Event Driven)',
@@ -68,6 +69,7 @@ export const translations = {
         career: {
             eyebrow: 'Erfahrung im anspruchsvollen Automotive- & Beratungsumfeld',
             heading: 'Werdegang',
+            educationLabel: 'Ausbildung',
             stations: [
                 {
                     period: '2015 – 2022',
@@ -112,8 +114,20 @@ export const translations = {
                 }
             ],
             meta: [
-                'M.Sc. Business Information Technology, HTWG Konstanz · B.Eng. Wirtschaftsingenieurwesen, DHBW Stuttgart'
+                'M.Sc. Business Information Technology, HTWG Konstanz',
+                'B.Eng. Wirtschaftsingenieurwesen, DHBW Stuttgart'
             ]
+        },
+        strength: {
+            label: 'Meine Stärke',
+            claim: 'Vielseitigkeit über Rollen und Abstraktionsebenen hinweg',
+            steps: [
+                { link: 'von', text: 'Hands-on-Entwicklung' },
+                { link: 'über', text: 'die Leitung von Entwicklungs- und Architekturprojekten' },
+                { link: 'bis zum', text: 'Mentoring' }
+            ],
+            closing:
+                'Tiefes technisches Know-how gepaart mit der Fähigkeit, Teams auf Augenhöhe zu führen.'
         },
         blogs: {
             eyebrow: 'Blog & Artikel',
@@ -128,7 +142,8 @@ export const translations = {
             body:
                 'Sie planen ein S/4HANA-Projekt, eine BTP-Erweiterung oder suchen Unterstützung bei Ihrer Clean-Core-Strategie? Ich freue mich auf Ihre Nachricht.',
             cta: 'E-Mail schreiben',
-            linkedin: 'LinkedIn'
+            linkedin: 'LinkedIn',
+            github: 'GitHub'
         },
         impressum: {
             eyebrow: 'Rechtliches',
@@ -146,6 +161,9 @@ export const translations = {
     en: {
         langButton: 'DE',
         langButtonAria: 'Zu Deutsch wechseln',
+        brand: 'Developer & Architect',
+        homeAria: 'Home',
+        navAria: 'Main navigation',
         nav: {
             offerings: 'How I contribute',
             career: 'Career',
@@ -160,8 +178,6 @@ export const translations = {
                 'Solution architectures for business applications on S/4HANA and the SAP Business Technology Platform (BTP).',
             modulesLabel: 'Functional knowledge',
             modules: ['WM', 'EWM', 'IM', 'SD'],
-            strength:
-                'My strength is versatility across roles and abstraction levels: from hands-on development to leading development and architecture projects and mentoring team members – deep technical know-how paired with the ability to lead teams on eye-level.',
             ctaPrimary: 'Start a conversation',
             ctaSecondary: 'Explore the offering',
             portraitAlt: 'Portrait photo – SAP Developer & Solutions Architect',
@@ -174,7 +190,7 @@ export const translations = {
         pillars: {
             heading: 'Architect. Translate. Develop.',
             subheading:
-                'Versatility across roles and abstraction levels: from strategy down to the line of code.',
+                'From strategy down to the line of code.',
             architect: {
                 badge: 'Architecture & Project Leadership',
                 title: 'I architect',
@@ -201,7 +217,7 @@ export const translations = {
                 badge: 'Hands-on Development',
                 title: 'I develop',
                 intro:
-                    'Modern, clean and cloud-ready – from the interface to the finished Fiori app.',
+                    'Modern, clean and cloud-ready – from the interface to the finished app or agent.',
                 items: [
                     'Modern ABAP (RAP) & BTP CAP (Node.js) development',
                     'Interface design & development (OData, MQTT, SOAP, IDoc/ALE, event-driven)',
@@ -212,6 +228,7 @@ export const translations = {
         career: {
             eyebrow: 'Experience in demanding automotive & consulting environments',
             heading: 'Career',
+            educationLabel: 'Education',
             stations: [
                 {
                     period: '2015 – 2022',
@@ -256,8 +273,20 @@ export const translations = {
                 }
             ],
             meta: [
-                'M.Sc. Business Information Technology, HTWG Konstanz · B.Eng. Industrial Engineering, DHBW Stuttgart'
+                'M.Sc. Business Information Technology, HTWG Konstanz',
+                'B.Eng. Industrial Engineering, DHBW Stuttgart'
             ]
+        },
+        strength: {
+            label: 'My strength',
+            claim: 'Versatility across roles and abstraction levels',
+            steps: [
+                { link: 'from', text: 'hands-on development' },
+                { link: 'to', text: 'leading development and architecture projects' },
+                { link: 'and', text: 'mentoring team members' }
+            ],
+            closing:
+                'Deep technical know-how paired with the ability to lead teams on eye-level.'
         },
         blogs: {
             eyebrow: 'Blog & Articles',
@@ -272,7 +301,8 @@ export const translations = {
             body:
                 'Planning an S/4HANA project, a BTP extension, or looking for support with your Clean Core strategy? I look forward to hearing from you.',
             cta: 'Write an email',
-            linkedin: 'LinkedIn'
+            linkedin: 'LinkedIn',
+            github: 'GitHub'
         },
         impressum: {
             eyebrow: 'Legal',
