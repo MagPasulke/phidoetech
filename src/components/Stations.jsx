@@ -31,8 +31,10 @@ export default function Stations() {
                 </Reveal>
 
                 <ol className="stations__list" reversed>
-                    {stations.map((station) => (
-                        <Station key={station.company} data={station} />
+                    {/* Index statt Firmenname: Der ist übersetzt und würde beim
+                        Sprachwechsel neu einhängen und erneut einblenden. */}
+                    {stations.map((station, i) => (
+                        <Station key={i} data={station} />
                     ))}
                 </ol>
 

@@ -1,5 +1,7 @@
-/* Grundzustand ist immer sichtbar. Erst der IntersectionObserver setzt
-   .reveal--in und spielt das Einblenden ab; ohne ihn fehlt nur die Bewegung. */
+/* Inhalte warten vom ersten Bild an unsichtbar (.reveal--waiting) und blenden ein,
+   sobald sie in Sicht kommen (.reveal--in). So sind sie nie kurz sichtbar und dann
+   wieder weg. Ohne IntersectionObserver vergibt Reveal.jsx keine der Klassen, bei
+   reduzierter Bewegung und im Druck gelten sie nicht: Der Inhalt ist dann sichtbar. */
 @keyframes reveal {
     from {
         opacity: 0;
@@ -7,7 +9,11 @@
     }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
+    .reveal--waiting {
+        opacity: 0;
+    }
+
     .reveal--in {
         animation: reveal 600ms var(--ease-out) backwards;
         animation-delay: calc(var(--index, 0) * 80ms);

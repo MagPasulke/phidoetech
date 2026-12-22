@@ -109,7 +109,7 @@
     object-fit: cover;
     object-position: 50% 0;
     border-radius: var(--radius-md);
-    filter: grayscale(0.9) sepia(0.14) contrast(1.03);
+    filter: grayscale(0.35) sepia(0.06) contrast(1.02);
 }
 
 @media (max-width: 640px) {
