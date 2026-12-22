@@ -13,7 +13,7 @@ function Layers() {
                 className="illustration__fine"
                 d="M151 262 240 221M173 272l58-27M195 282l89-41M217 293l45-21M284 262l45-21M240 303l67-31"
             />
-            <path className="illustration__shape" d={plane(194)} transform="translate(16 10)" />
+            <path className="illustration__shape illustration__shape--blue" d={plane(194)} transform="translate(16 10)" />
             <path className="illustration__sheet" d={plane(182)} fillOpacity="0" />
             <path className="illustration__fine" d="M173 151 307 213M307 151 173 213" />
             <path className="illustration__sheet" d={plane(102)} />
@@ -31,7 +31,7 @@ function Signal() {
 
     return (
         <>
-            <circle className="illustration__shape" cx="256" cy="190" r="104" />
+            <circle className="illustration__shape illustration__shape--yellow" cx="256" cy="190" r="104" />
             {[72, 126, 180, 234, 288].map((y) => (
                 <path key={y} d={line(y)} />
             ))}
@@ -43,7 +43,7 @@ function Signal() {
 function Code() {
     return (
         <>
-            <rect className="illustration__shape" x="176" y="156" width="212" height="48" rx="4" />
+            <rect className="illustration__shape illustration__shape--green" x="176" y="156" width="212" height="48" rx="4" />
             <path d="M136 60c-34 0-44 16-44 46v36c0 24-10 38-34 38 24 0 34 14 34 38v36c0 30 10 46 44 46" />
             <path d="M344 60c34 0 44 16 44 46v36c0 24 10 38 34 38-24 0-34 14-34 38v36c0 30-10 46-44 46" />
             <path d="M144 100h74M234 100h40M168 140h112M192 180h52M260 180h66M168 220h38M222 220h72M144 260h96" />

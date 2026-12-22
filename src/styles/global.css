@@ -64,9 +64,8 @@
     --color-yellow-bg: #fbf3db;
     --color-yellow-ink: #855900;
 
-    /* Leitakzent: die Fläche hinter dem Porträt, wiederholt auf der ganzen Seite */
+    /* Leitakzent: die Fläche hinter dem Porträt, sonst nur in kleinen Markierungen */
     --color-beige: var(--color-yellow-bg);
-    --color-beige-line: #e6d9b3;
 
     /* Form */
     --radius-sm: 6px;
@@ -152,7 +151,7 @@ svg {
 }
 
 ::selection {
-    background: var(--color-beige-line);
+    background: var(--color-beige);
     color: var(--color-ink);
 }
 

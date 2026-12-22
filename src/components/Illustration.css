@@ -9,8 +9,19 @@
 }
 
 .illustration__shape {
-    fill: var(--color-beige);
     stroke: none;
+}
+
+.illustration__shape--blue {
+    fill: var(--color-blue-bg);
+}
+
+.illustration__shape--yellow {
+    fill: var(--color-yellow-bg);
+}
+
+.illustration__shape--green {
+    fill: var(--color-green-bg);
 }
 
 .illustration__sheet {

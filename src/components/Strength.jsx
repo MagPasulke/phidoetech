@@ -7,24 +7,23 @@ export default function Strength() {
     const { label, claim, steps, closing } = t.strength;
 
     return (
-        <section className="section strength">
-            <div className="container">
-                <Reveal className="grid section-head strength__head">
-                    <p className="meta section-head__note">{label}</p>
-                    <div className="section-head__body">
-                        <h2 className="strength__claim">{claim}</h2>
+        <section className="strength">
+            <div className="container grid">
+                <Reveal className="strength__main">
+                    <p className="meta">{label}</p>
+                    <h2 className="strength__claim">{claim}</h2>
+                </Reveal>
 
-                        <ul className="strength__steps">
-                            {steps.map((step) => (
-                                <li key={step.link} className="strength__step">
-                                    <span className="meta strength__link">{step.link} </span>
-                                    <span>{step.text}</span>
-                                </li>
-                            ))}
-                        </ul>
-
-                        <p className="section-sub strength__closing">{closing}</p>
-                    </div>
+                <Reveal className="strength__detail" index={1}>
+                    <ul className="strength__steps">
+                        {steps.map((step) => (
+                            <li key={step.link} className="strength__step">
+                                <span className="meta strength__link">{step.link}</span>{' '}
+                                <span>{step.text}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="strength__closing">{closing}</p>
                 </Reveal>
             </div>
         </section>
