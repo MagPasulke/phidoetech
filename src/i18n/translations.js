@@ -58,7 +58,7 @@ export const translations = {
                 badge: 'Hands-on Development',
                 title: 'Ich entwickle',
                 intro:
-                    'Modern, clean und cloud-ready – von der Schnittstelle bis zur fertigen App oder Agent.',
+                    'Modern, clean und cloud-ready – von der Schnittstelle bis zur fertigen App oder zum Agenten.',
                 items: [
                     'Moderne ABAP (RAP) & BTP CAP (Node.js) Entwicklung',
                     'Interface Design & Development (OData, MQTT, SOAP, IDoc/ALE, Event Driven)',
