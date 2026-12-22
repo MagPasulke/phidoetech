@@ -297,12 +297,12 @@ export const blogPosts = [
     {
         title: 'CAP Status-Transition Flows and Event-Driven Side Effects',
         url: 'https://www.linkedin.com/pulse/cap-status-transition-flows-event-driven-side-effects-philipp-d%C3%B6lker-drkae/',
-        tags: ['BTP']
+        tags: ['CAP', 'BTP']
     },
     {
         title: 'A Ruleset that Fills Its Own Gaps: CAP MCP & CAP n8n',
         url: 'https://www.linkedin.com/pulse/ruleset-fills-its-own-gaps-cap-mcp-cap-n8n-philipp-d%C3%B6lker-6gixf/',
-        tags: ['AI', 'BTP']
+        tags: ['CAP', 'AI', 'BTP']
     },
     {
         title: 'Off-Stack ABAP: A Practical Example, Pt. 2',
