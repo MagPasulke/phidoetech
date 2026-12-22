@@ -55,9 +55,9 @@ export default function App() {
             ) : (
                 <main>
                     <Hero />
+                    <Strength />
                     <Pillars />
                     <Stations />
-                    <Strength />
                     <Blogs />
                     <Contact />
                 </main>

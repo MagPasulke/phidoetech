@@ -31,7 +31,7 @@ export const translations = {
         pillars: {
             heading: 'Konzipieren. Übersetzen. Entwickeln.',
             subheading:
-                'Vielseitigkeit über Rollen und Abstraktionsebenen hinweg: von der Architektur bis zur Codezeile.',
+                'Von der Architektur bis zur Codezeile.',
             architect: {
                 badge: 'Architektur & Projektleitung',
                 title: 'Ich konzipiere',
@@ -190,7 +190,7 @@ export const translations = {
         pillars: {
             heading: 'Architect. Translate. Develop.',
             subheading:
-                'Versatility across roles and abstraction levels: from strategy down to the line of code.',
+                'From strategy down to the line of code.',
             architect: {
                 badge: 'Architecture & Project Leadership',
                 title: 'I architect',
