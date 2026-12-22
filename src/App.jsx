@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
-import Strength from './components/Strength.jsx';
 import Pillars from './components/Pillars.jsx';
 import Stations from './components/Stations.jsx';
+import Strength from './components/Strength.jsx';
 import Blogs from './components/Blogs.jsx';
 import Contact from './components/Contact.jsx';
 import Impressum from './components/Impressum.jsx';
@@ -55,9 +55,9 @@ export default function App() {
             ) : (
                 <main>
                     <Hero />
-                    <Strength />
                     <Pillars />
                     <Stations />
+                    <Strength />
                     <Blogs />
                     <Contact />
                 </main>

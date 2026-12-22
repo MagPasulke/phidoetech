@@ -1,6 +1,6 @@
 .stations {
     background: var(--color-surface);
-    border-block: var(--border);
+    border-top: var(--border);
 }
 
 .station {

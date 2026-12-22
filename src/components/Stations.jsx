@@ -60,7 +60,7 @@ function Station({ data }) {
             <div className="station__time">
                 <p className="meta station__period">
                     {data.period}
-                    {data.now && <span className="tag tag--green">{data.now}</span>}
+                    {data.now && <span className="tag tag--yellow">{data.now}</span>}
                 </p>
                 <div className="station__years" aria-hidden="true">
                     {YEARS.map((year) => (

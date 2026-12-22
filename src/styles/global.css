@@ -64,6 +64,10 @@
     --color-yellow-bg: #fbf3db;
     --color-yellow-ink: #855900;
 
+    /* Leitakzent: die Fläche hinter dem Porträt, wiederholt auf der ganzen Seite */
+    --color-beige: var(--color-yellow-bg);
+    --color-beige-line: #e6d9b3;
+
     /* Form */
     --radius-sm: 6px;
     --radius-md: 12px;
@@ -148,7 +152,7 @@ svg {
 }
 
 ::selection {
-    background: var(--color-yellow-bg);
+    background: var(--color-beige-line);
     color: var(--color-ink);
 }
 
@@ -237,7 +241,7 @@ svg {
 }
 
 .button--quiet:hover {
-    background: var(--color-bg-subtle);
+    background: var(--color-beige);
 }
 
 .tag {

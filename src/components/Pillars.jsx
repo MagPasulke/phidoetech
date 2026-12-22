@@ -23,23 +23,23 @@ export default function Pillars() {
                 </Reveal>
 
                 <div className="pillars__list">
-                    <Pillar data={architect} drawing="layers" tone="blue" />
-                    <Pillar data={translate} drawing="signal" tone="yellow" />
-                    <Pillar data={develop} drawing="code" tone="green" />
+                    <Pillar data={architect} drawing="layers" />
+                    <Pillar data={translate} drawing="signal" />
+                    <Pillar data={develop} drawing="code" />
                 </div>
             </div>
         </section>
     );
 }
 
-function Pillar({ data, drawing, tone }) {
+function Pillar({ data, drawing }) {
     return (
         <article className="grid pillar">
             <Reveal className="pillar__drawing">
                 <Illustration name={drawing} />
             </Reveal>
             <Reveal className="pillar__content" index={1}>
-                <span className={`tag tag--${tone}`}>{data.badge}</span>
+                <span className="tag tag--yellow">{data.badge}</span>
                 <h3 className="pillar__title">{data.title}</h3>
                 <p className="pillar__intro">{data.intro}</p>
                 <ul className="pillar__items">

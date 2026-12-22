@@ -1,16 +1,47 @@
 .strength {
-    padding-block: clamp(4.5rem, 10vw, 8.5rem);
-    background: var(--color-bg-subtle);
-    border-block: var(--border);
+    background: var(--color-beige);
 }
 
-.strength__text {
-    max-width: 32em;
+.strength__head {
+    margin-bottom: 0;
+}
+
+.strength__claim {
+    max-width: 16em;
+    font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+}
+
+.strength__steps {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--color-beige-line);
+}
+
+/* Die Verbindungswörter tragen den Satz: von … über … bis zum … */
+.strength__step {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--color-beige-line);
     font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 3.3vw, 2.6rem);
-    line-height: 1.26;
+    font-size: var(--text-h4);
+    line-height: 1.2;
     letter-spacing: -0.015em;
     word-spacing: 0.04em;
     color: var(--color-ink);
-    text-wrap: pretty;
+}
+
+.strength__link {
+    letter-spacing: 0;
+    word-spacing: 0;
+}
+
+.strength__closing {
+    margin-top: 2rem;
+}
+
+@media (max-width: 480px) {
+    .strength__step {
+        grid-template-columns: 4.25rem minmax(0, 1fr);
+    }
 }

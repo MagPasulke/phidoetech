@@ -19,8 +19,6 @@ export const translations = {
                 'Lösungsarchitekturen für Business-Anwendungen auf S/4HANA und der SAP Business Technology Platform (BTP).',
             modulesLabel: 'Funktionales Wissen',
             modules: ['WM', 'EWM', 'IM', 'SD'],
-            strength:
-                'Meine Stärke ist Vielseitigkeit über Rollen und Abstraktionsebenen hinweg: von Hands-on-Entwicklung über die Leitung von Entwicklungs- und Architekturprojekten bis zum Mentoring – tiefes technisches Know-how gepaart mit der Fähigkeit, Teams auf Augenhöhe zu führen.',
             ctaPrimary: 'Zusammenarbeit anfragen',
             ctaSecondary: 'Angebot entdecken',
             portraitAlt: 'Porträtfoto – SAP Developer & Solutions Architect',
@@ -120,6 +118,17 @@ export const translations = {
                 'B.Eng. Wirtschaftsingenieurwesen, DHBW Stuttgart'
             ]
         },
+        strength: {
+            label: 'Meine Stärke',
+            claim: 'Vielseitigkeit über Rollen und Abstraktionsebenen hinweg',
+            steps: [
+                { link: 'von', text: 'Hands-on-Entwicklung' },
+                { link: 'über', text: 'die Leitung von Entwicklungs- und Architekturprojekten' },
+                { link: 'bis zum', text: 'Mentoring' }
+            ],
+            closing:
+                'Tiefes technisches Know-how gepaart mit der Fähigkeit, Teams auf Augenhöhe zu führen.'
+        },
         blogs: {
             eyebrow: 'Blog & Artikel',
             heading: 'Von der Werkbank',
@@ -169,8 +178,6 @@ export const translations = {
                 'Solution architectures for business applications on S/4HANA and the SAP Business Technology Platform (BTP).',
             modulesLabel: 'Functional knowledge',
             modules: ['WM', 'EWM', 'IM', 'SD'],
-            strength:
-                'My strength is versatility across roles and abstraction levels: from hands-on development to leading development and architecture projects and mentoring team members – deep technical know-how paired with the ability to lead teams on eye-level.',
             ctaPrimary: 'Start a conversation',
             ctaSecondary: 'Explore the offering',
             portraitAlt: 'Portrait photo – SAP Developer & Solutions Architect',
@@ -269,6 +276,17 @@ export const translations = {
                 'M.Sc. Business Information Technology, HTWG Konstanz',
                 'B.Eng. Industrial Engineering, DHBW Stuttgart'
             ]
+        },
+        strength: {
+            label: 'My strength',
+            claim: 'Versatility across roles and abstraction levels',
+            steps: [
+                { link: 'from', text: 'hands-on development' },
+                { link: 'to', text: 'leading development and architecture projects' },
+                { link: 'and', text: 'mentoring team members' }
+            ],
+            closing:
+                'Deep technical know-how paired with the ability to lead teams on eye-level.'
         },
         blogs: {
             eyebrow: 'Blog & Articles',

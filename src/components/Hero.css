@@ -1,7 +1,7 @@
 .hero {
     /* #top soll ganz nach oben, auch über die mobile Markenzeile hinaus */
     scroll-margin-top: 10rem;
-    padding-block: clamp(2.5rem, 5.5vw, 4.5rem) var(--space-section);
+    padding-block: clamp(2.5rem, 5.5vw, 4.5rem) clamp(0rem, 2vw, 1.5rem);
     /* Kaum wahrnehmbarer warmer Lichtfleck hinter dem Porträt */
     background: radial-gradient(
         circle at 82% 45%,
@@ -98,7 +98,7 @@
     position: absolute;
     inset: 1.25rem -1.25rem -1.25rem 1.25rem;
     border-radius: var(--radius-md);
-    background: var(--color-yellow-bg);
+    background: var(--color-beige);
 }
 
 .hero__portrait img {
