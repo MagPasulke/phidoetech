@@ -15,6 +15,13 @@ const postsFor = (filter) =>
 export default function Blogs() {
     const { t } = useLanguage();
     const [active, setActive] = useState(ALL);
+    // Ab dem ersten Filterklick erscheinen Einträge sofort, ohne Einblenden
+    const [filtered, setFiltered] = useState(false);
+
+    const applyFilter = (filter) => {
+        setActive(filter);
+        setFiltered(true);
+    };
 
     return (
         <section className="section blogs" id="blogs">
@@ -34,7 +41,7 @@ export default function Blogs() {
                             type="button"
                             className={`blogs__option${active === filter ? ' blogs__option--active' : ''}`}
                             aria-pressed={active === filter}
-                            onClick={() => setActive(filter)}
+                            onClick={() => applyFilter(filter)}
                         >
                             {filter === ALL ? t.blogs.filterAll : filter}{' '}
                             <span className="blogs__count">{postsFor(filter).length}</span>
@@ -44,7 +51,7 @@ export default function Blogs() {
 
                 <ul className="blogs__list">
                     {postsFor(active).map((post) => (
-                        <Reveal as="li" key={post.url}>
+                        <Reveal as="li" key={post.url} instant={filtered}>
                             <BlogEntry post={post} cta={t.blogs.readCta} />
                         </Reveal>
                     ))}
