@@ -18,11 +18,6 @@
     color: var(--color-ink);
 }
 
-.site-footer__legal {
-    display: flex;
-    gap: 1.5rem;
-}
-
 .site-footer__link {
     padding-block: 0.35rem;
     color: var(--color-ink);
