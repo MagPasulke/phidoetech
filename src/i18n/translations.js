@@ -17,7 +17,6 @@ export const translations = {
             claim: 'Wild.',
             offer: 'Machen wir bei euch\nlieber anders.',
             issue: 'Nr. 217',
-            price: 'Preis: 1 Change Request',
             // Satire: Zeitungen, Firmen, Zahlen und Zitate sind frei erfunden.
             articles: {
                 money: {
@@ -236,7 +235,6 @@ export const translations = {
             claim: 'Wild.',
             offer: 'Let’s do yours\ndifferently.',
             issue: 'No. 217',
-            price: 'Price: 1 change request',
             articles: {
                 money: {
                     paper: 'The Migration Monitor',
