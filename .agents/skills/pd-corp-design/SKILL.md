@@ -75,7 +75,7 @@ Guiding feeling: **a well-set printed document — quiet, precise, generous whit
 
 ### 1.7 Tone of voice
 
-- **German:** professional, precise, self-assured, **not arrogant**. Partnerschaftlich, "auf Augenhöhe".
+- **German:** professional, precise, self-assured, **not arrogant**. Partnerschaftlich, "auf Augenhöhe". The website addresses readers as "ihr/euch", legal pages as "Sie".
 - Short, active sentences. Spell technical terms (ABAP, RAP, CAP, BTP, Fiori) correctly and consistently.
 - **English:** idiomatic and equally concise, not word-for-word.
 - No marketing fluff, no invented facts, figures or references. Only exception: the satire on the intro's front pages, obviously absurd and visibly labelled as made up.

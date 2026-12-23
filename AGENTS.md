@@ -83,6 +83,7 @@ Gestaltungsregeln nur dort pflegen, nicht hier. `minimalist-ui` stammt von Dritt
 ## Tonfall (Content)
 
 - Deutsch: professionell, präzise, selbstbewusst — **nicht überheblich**. Partnerschaftlich, „auf Augenhöhe".
+- Anrede auf der Homepage: „ihr“ und „euch“. Rechtstexte wie das Impressum siezen.
 - Kurze, aktive Sätze; Fachbegriffe (ABAP, RAP, CAP, BTP, Fiori) korrekt und konsistent schreiben.
 - Englische Version sinngemäß, nicht wörtlich — idiomatisch und gleichwertig knapp.
 - Marketing-Floskeln vermeiden; Substanz und konkrete Fähigkeiten in den Vordergrund.

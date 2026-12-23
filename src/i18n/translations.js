@@ -198,9 +198,9 @@ export const translations = {
             readCta: 'Auf LinkedIn lesen'
         },
         contact: {
-            heading: 'Lassen Sie uns sprechen',
+            heading: 'Lasst uns sprechen',
             body:
-                'Sie planen ein S/4HANA-Projekt, eine BTP-Erweiterung oder suchen Unterstützung bei Ihrer Clean-Core-Strategie? Ich freue mich auf Ihre Nachricht.',
+                'Ihr plant ein S/4HANA-Projekt, eine BTP-Erweiterung oder den Einsatz von AI Agenten? Oder braucht ihr Unterstützung bei eurer Clean-Core-Strategie? Ich freue mich auf eure Nachricht.',
             cta: 'E-Mail schreiben',
             linkedin: 'LinkedIn',
             github: 'GitHub'
@@ -490,7 +490,7 @@ export const translations = {
         contact: {
             heading: 'Let’s talk',
             body:
-                'Planning an S/4HANA project, a BTP extension, or looking for support with your Clean Core strategy? I look forward to hearing from you.',
+                'Planning an S/4HANA project, a BTP extension, or putting AI agents to work? Or looking for support with your Clean Core strategy? I look forward to hearing from you.',
             cta: 'Write an email',
             linkedin: 'LinkedIn',
             github: 'GitHub'
