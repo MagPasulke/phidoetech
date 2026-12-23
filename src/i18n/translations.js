@@ -152,82 +152,10 @@ export const translations = {
             contactLabel: 'Kontakt',
             back: 'Zurück zur Startseite'
         },
-        // Beschreibt, was die Website tatsächlich tut: bei neuen Diensten, Cookies oder
-        // externen Anfragen anpassen. \u00ad ist eine Trennstelle für schmale Displays.
-        datenschutz: {
-            heading: 'Datenschutz\u00aderklärung',
-            updated: 'Stand: Dezember 2026',
-            lead: 'Diese Website kommt ohne Cookies und ohne Tracking aus. Personenbezogene Daten fallen nur an, wenn Sie die Seite aufrufen oder mit mir Kontakt aufnehmen.',
-            controller: 'Verantwortlicher',
-            processing: [
-                {
-                    heading: 'Hosting',
-                    text: [
-                        'Diese Website liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. Beim Aufruf überträgt Ihr Browser Daten an GitHub, darunter Ihre IP-Adresse, die angeforderte Datei und üblicherweise Angaben zu Browser und Betriebssystem. GitHub protokolliert und speichert die IP-Adresse nach eigenen Angaben zu Sicherheitszwecken.',
-                        'Das ist nötig, um Ihnen die Website anzuzeigen und sie zu schützen. Ohne IP-Adresse lässt sie sich nicht ausliefern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f der Datenschutz-Grundverordnung (DSGVO). Mein berechtigtes Interesse ist der sichere und zuverlässige Betrieb dieser Website.',
-                        'Empfänger sind GitHub und dessen Dienstleister. GitHub verarbeitet Daten auch in den USA. Grundlage der Übermittlung ist der Angemessenheitsbeschluss der EU-Kommission zum EU-US Data Privacy Framework (Beschluss (EU) 2023/1795, Art. 45 DSGVO). GitHub ist dafür zertifiziert.',
-                        'Eine konkrete Speicherdauer nennt GitHub nicht. Sie richtet sich laut GitHub nach dem Zweck der Erhebung und nach gesetzlichen Pflichten.'
-                    ],
-                    link: {
-                        label: 'Datenschutz bei GitHub',
-                        href: 'https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement'
-                    }
-                },
-                {
-                    heading: 'E-Mail und Telefon',
-                    text: [
-                        'Wenn Sie mir schreiben oder mich anrufen, verarbeite ich Ihre Kontaktdaten und den Inhalt Ihrer Anfrage, um sie zu beantworten. Ihre Angaben sind freiwillig. Ohne Kontaktdaten kann ich Ihnen aber nicht antworten.',
-                        'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag mit Ihnen oder dessen Vorbereitung geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist es, Anfragen zu beantworten. Daten erhalten dabei auch die beteiligten Mail- und Telefonanbieter.',
-                        'Ich lösche Ihre Daten, sobald ich sie für Ihr Anliegen nicht mehr brauche. Gilt eine gesetzliche Aufbewahrungsfrist, lösche ich sie nach deren Ablauf, zum Beispiel Geschäftsbriefe nach sechs und Buchungsbelege nach acht Jahren (§ 147 Abgabenordnung, Art. 6 Abs. 1 lit. c DSGVO).'
-                    ]
-                },
-                {
-                    heading: 'Externe Links',
-                    text: [
-                        'Diese Website verlinkt auf andere Anbieter, zum Beispiel LinkedIn und GitHub. Erst wenn Sie einen Link anklicken, ruft Ihr Browser die fremde Seite auf. Dort gelten die Datenschutzhinweise des jeweiligen Anbieters.'
-                    ]
-                },
-                {
-                    heading: 'Cookies und Tracking',
-                    text: [
-                        'Diese Website setzt keine Cookies und legt nichts im Local Storage oder Session Storage Ihres Browsers ab. Sie enthält keine Analyse-, Werbe- oder Trackingdienste. Schriften, Bilder und Skripte gehören zur Website selbst. Beim Aufruf wird nichts von anderen Anbietern nachgeladen.'
-                    ]
-                }
-            ],
-            objection: {
-                heading: 'Widerspruchs\u00adrecht',
-                lead: 'Sie haben das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit der Verarbeitung Ihrer Daten zu widersprechen, soweit sie auf Art. 6 Abs. 1 lit. f DSGVO beruht.',
-                text: [
-                    'Das betrifft das Hosting und Anfragen ohne Bezug zu einem Vertrag.',
-                    'Nach einem Widerspruch verarbeite ich die Daten nicht mehr, es sei denn, ich kann zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen (Art. 21 DSGVO).'
-                ],
-                how: 'Eine formlose Nachricht genügt:'
-            },
-            rights: {
-                heading: 'Weitere Rechte',
-                text: ['Unter den gesetzlichen Voraussetzungen haben Sie mir gegenüber außerdem diese Rechte:'],
-                items: [
-                    { name: 'Auskunft', article: 'Art. 15 DSGVO' },
-                    { name: 'Berichtigung', article: 'Art. 16 DSGVO' },
-                    { name: 'Löschung', article: 'Art. 17 DSGVO' },
-                    { name: 'Einschränkung der Verarbeitung', article: 'Art. 18 DSGVO' },
-                    { name: 'Datenübertragbarkeit', article: 'Art. 20 DSGVO' }
-                ]
-            },
-            complaint: {
-                heading: 'Beschwerderecht',
-                text: [
-                    'Sind Sie der Ansicht, dass die Verarbeitung Ihrer Daten gegen die DSGVO verstößt, können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere in dem EU-Mitgliedstaat, in dem Sie leben oder arbeiten oder in dem der mutmaßliche Verstoß geschehen ist (Art. 77 DSGVO).',
-                    'Für mich zuständig ist:'
-                ],
-                link: 'Website der Aufsichtsbehörde'
-            }
-        },
         footer: {
             role: 'SAP Developer & Solutions Architect',
             rights: 'Alle Rechte vorbehalten.',
-            impressum: 'Impressum',
-            datenschutz: 'Datenschutz'
+            impressum: 'Impressum'
         }
     },
     en: {
@@ -383,100 +311,12 @@ export const translations = {
             contactLabel: 'Contact',
             back: 'Back to home'
         },
-        datenschutz: {
-            heading: 'Privacy Notice',
-            updated: 'Last updated: December 2026',
-            lead: 'This website works without cookies and without tracking. Personal data is only processed when you open the site or get in touch with me.',
-            controller: 'Controller',
-            processing: [
-                {
-                    heading: 'Hosting',
-                    text: [
-                        'This website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA. When you open it, your browser sends data to GitHub, including your IP address, the file requested and usually details of your browser and operating system. GitHub states that it logs and stores the IP address for security purposes.',
-                        'This is necessary to show you the website and to protect it. Without an IP address, it cannot be delivered. The legal basis is Article 6(1)(f) of the General Data Protection Regulation (GDPR). My legitimate interest is the secure and reliable operation of this website.',
-                        'The recipients are GitHub and its service providers. GitHub also processes data in the United States. The transfer is based on the European Commission’s adequacy decision on the EU-US Data Privacy Framework (Decision (EU) 2023/1795, Article 45 GDPR). GitHub is certified under this framework.',
-                        'GitHub does not state a specific retention period. According to GitHub, it depends on the purpose of collection and on legal obligations.'
-                    ],
-                    link: {
-                        label: 'GitHub’s privacy statement',
-                        href: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
-                    }
-                },
-                {
-                    heading: 'Email and phone',
-                    text: [
-                        'If you write to me or call me, I process your contact details and the content of your enquiry in order to answer it. Providing this information is voluntary. Without contact details, however, I cannot reply.',
-                        'The legal basis is Article 6(1)(b) GDPR if your enquiry concerns a contract with you or steps towards one, otherwise Article 6(1)(f) GDPR. My legitimate interest is to answer enquiries. The email and phone providers involved also receive data in the process.',
-                        'I delete your data as soon as I no longer need it for your enquiry. Where a statutory retention period applies, I delete it once that period ends, for example business letters after six years and accounting records after eight (Section 147 of the Fiscal Code of Germany, Article 6(1)(c) GDPR).'
-                    ]
-                },
-                {
-                    heading: 'External links',
-                    text: [
-                        'This website links to other providers, for example LinkedIn and GitHub. Your browser only opens their pages when you click a link. The privacy notice of the respective provider applies there.'
-                    ]
-                },
-                {
-                    heading: 'Cookies and tracking',
-                    text: [
-                        'This website sets no cookies and stores nothing in your browser’s local storage or session storage. It contains no analytics, advertising or tracking services. Fonts, images and scripts are part of the website itself. Nothing is loaded from other providers when you open it.'
-                    ]
-                }
-            ],
-            objection: {
-                heading: 'Right to object',
-                lead: 'You have the right to object at any time, on grounds relating to your particular situation, to the processing of your data where it is based on Article 6(1)(f) GDPR.',
-                text: [
-                    'This concerns the hosting and enquiries that do not relate to a contract.',
-                    'Once you object, I will no longer process the data unless I can demonstrate compelling legitimate grounds that override your interests, rights and freedoms, or the processing serves the establishment, exercise or defence of legal claims (Article 21 GDPR).'
-                ],
-                how: 'An informal message is enough:'
-            },
-            rights: {
-                heading: 'Other rights',
-                text: ['Where the legal requirements are met, you also have these rights in relation to me:'],
-                items: [
-                    { name: 'Access', article: 'Article 15 GDPR' },
-                    { name: 'Rectification', article: 'Article 16 GDPR' },
-                    { name: 'Erasure', article: 'Article 17 GDPR' },
-                    { name: 'Restriction of processing', article: 'Article 18 GDPR' },
-                    { name: 'Data portability', article: 'Article 20 GDPR' }
-                ]
-            },
-            complaint: {
-                heading: 'Right to lodge a complaint',
-                text: [
-                    'If you believe that the processing of your data infringes the GDPR, you can lodge a complaint with a data protection supervisory authority, in particular in the EU member state where you live or work or where the alleged infringement took place (Article 77 GDPR).',
-                    'The authority responsible for me is:'
-                ],
-                link: 'Authority website (in German)'
-            }
-        },
         footer: {
             role: 'SAP Developer & Solutions Architect',
             rights: 'All rights reserved.',
-            impressum: 'Legal Notice',
-            datenschutz: 'Privacy Notice'
+            impressum: 'Legal Notice'
         }
     }
-};
-
-// Sprachneutrale Kontaktdaten für Impressum und Datenschutzerklärung.
-export const owner = {
-    name: 'Philipp Dölker',
-    street: 'Oberer Höhenweg 40',
-    city: '72250 Freudenstadt',
-    email: 'pd@philippdoelker.de',
-    phone: '+49 176 30792194',
-    phoneHref: '+4917630792194'
-};
-
-// Zuständig für nichtöffentliche Stellen mit Sitz in Baden-Württemberg (§ 40 BDSG).
-export const supervisoryAuthority = {
-    name: 'Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg',
-    street: 'Heilbronner Straße 35',
-    city: '70191 Stuttgart',
-    url: 'https://www.baden-wuerttemberg.datenschutz.de/'
 };
 
 // Blog-Einträge sind sprachneutral (Titel/URL/Tags bleiben in Originalsprache).
