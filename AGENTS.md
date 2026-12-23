@@ -31,6 +31,8 @@ src/
     LanguageContext.jsx        LanguageProvider + useLanguage()-Hook, Default-Sprache 'de'
     translations.js            ALLE Texte (de/en) + Blogartikel, Single Source of Truth
   components/                  je .jsx + .css, in Seitenreihenfolge
+    Intro                      Start-Animation: Titelseiten, dann „Wild.“, geht in die Homepage über
+    FrontPage                  Titelseite einer erfundenen Zeitung, nur für das Intro
     Header                     Sticky-Nav, Marke, Ankerlinks, Sprach-Toggle
     Hero                       Überschrift über volle Breite, Fakten links, Porträt rechts
     Strength                   Meine Stärke: Aussage links, drei Stufen rechts
@@ -58,15 +60,18 @@ src/
 - **Neue Icons** als Phosphor-Bold-Pfad in `Icon.jsx` ergänzen und per `<Icon name="…" />` nutzen. Kein Icon-Paket installieren.
 - **Neue Station:** Kalenderjahre auch in `SPANS` (`Stations.jsx`) ergänzen, gleiche Reihenfolge wie in `translations.js`.
 - **Neuer Blog-Tag:** Farbe in `TONES` (`Blogs.jsx`) zuordnen.
+- **Intro:** läuft nur beim frischen Aufruf der Startseite, nicht beim Neuladen, Zurückgehen, über Direktlinks oder bei reduzierter Bewegung. Nichts im Browser speichern, um es zu steuern. Zum Ansehen einen neuen Tab öffnen.
+- **Neue Titelseite:** Text in `intro.articles` (`translations.js`), Zeichnung in `DRAWINGS` (`FrontPage.jsx`), Zeitpunkt in `PAGES` (`Intro.jsx`), überall mit derselben ID.
 - Keine neuen Dependencies ohne Not — Stack bewusst schlank halten.
 
 ## Inhalte & i18n
 
 - **Niemals Texte in Komponenten hardcoden.** Alle sichtbaren Strings gehören nach `translations.js` unter `de` und `en` — beide Sprachen immer parallel pflegen.
-- Struktur der Übersetzungen spiegelt die Sektionen (`nav`, `hero`, `strength`, `pillars`, `career`, `blogs`, `contact`, `impressum`, `footer`).
+- Struktur der Übersetzungen spiegelt die Sektionen (`nav`, `intro`, `hero`, `strength`, `pillars`, `career`, `blogs`, `contact`, `impressum`, `footer`).
 - Aufzählungen/Listen als Arrays (`hero.modules`, `hero.stats`, `strength.steps`, `pillars.*.items`, `career.stations`) und im JSX per `.map()` rendern.
 - Zugriff im Component: `const { t } = useLanguage();` → `t.hero.lead`.
 - Default-Sprache ist **Deutsch** (`getInitialLang` in `LanguageContext.jsx`).
+- `intro.articles` ist Satire: Zeitungen, Firmen, Zahlen und Zitate frei erfinden, nie an echte Kunden oder Projekte anlehnen. Der Hinweis `intro.note` bleibt immer sichtbar.
 
 ## Styling & Design
 
@@ -77,6 +82,7 @@ Gestaltungsregeln nur dort pflegen, nicht hier. `minimalist-ui` stammt von Dritt
 ## Tonfall (Content)
 
 - Deutsch: professionell, präzise, selbstbewusst — **nicht überheblich**. Partnerschaftlich, „auf Augenhöhe".
+- Anrede auf der Homepage: „ihr“ und „euch“. Rechtstexte wie das Impressum siezen.
 - Kurze, aktive Sätze; Fachbegriffe (ABAP, RAP, CAP, BTP, Fiori) korrekt und konsistent schreiben.
 - Englische Version sinngemäß, nicht wörtlich — idiomatisch und gleichwertig knapp.
 - Marketing-Floskeln vermeiden; Substanz und konkrete Fähigkeiten in den Vordergrund.

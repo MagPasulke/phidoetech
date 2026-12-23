@@ -11,6 +11,66 @@ export const translations = {
             blogs: 'Blog',
             contact: 'Kontakt'
         },
+        intro: {
+            skip: 'Überspringen',
+            note: 'Alle Meldungen frei erfunden',
+            claim: 'Wild.',
+            offer: 'Machen wir bei euch\nlieber anders.',
+            issue: 'Nr. 217',
+            price: 'Preis: 1 Change Request',
+            // Satire: Zeitungen, Firmen, Zahlen und Zitate sind frei erfunden.
+            articles: {
+                money: {
+                    paper: 'Migrations-Anzeiger',
+                    topic: 'S/4HANA',
+                    headline: '84 Millionen Euro,\u00a0null Buchungen',
+                    deck: 'S/4HANA-Projekt gescheitert. Vorstand: „Das Zielbild war sehr schön“',
+                    body:
+                        'Nach vier Jahren und 84 Millionen Euro hat ein Knopfhersteller sein S/4HANA-Projekt eingestellt. Im neuen System wurde kein einziger Beleg gebucht. „Wir haben viel gelernt“, erklärte der Vorstand. Was genau, soll ein Folgeprojekt klären. Zielarchitektur und Wirklichkeit seien sich in all den Jahren nie begegnet, heißt es aus dem Lenkungskreis. Das Altsystem läuft unterdessen weiter. Es hat von allem nichts mitbekommen.'
+                },
+                cutover: {
+                    paper: 'Cutover-Kurier',
+                    topic: 'S/4HANA',
+                    headline: 'Cutover-Wochenende geht in die elfte Woche',
+                    deck: 'Projektleitung spricht von einem „langen Samstag“',
+                    body:
+                        'Was an einem Freitagabend mit Pizza begann, dauert an. Das Cutover-Team eines Schirmherstellers hat den Projektraum seit elf Wochen nicht verlassen. „Wir sind bei Schritt 38 von 4.112“, sagt der Cutover-Manager. Der Plan sei gut, nur die Reihenfolge stimme nicht. Angehörige dürfen sonntags zu Besuch kommen. Einen Rückfallplan gibt es. Er liegt auf dem Laufwerk, das als Erstes migriert wurde.'
+                },
+                agent: {
+                    paper: 'Der Tägliche Dump',
+                    topic: 'SAP BAIP',
+                    headline: 'KI\u2011Agent bestellt 40.000 Paletten Büroklammern',
+                    deck: 'Die Freigabe erteilte ein zweiter Agent',
+                    body:
+                        'Der Einkaufsagent eines Schreibwarenhändlers hat in der Nacht zu Montag 40.000 Paletten Büroklammern bestellt. Auslöser war ein Meldebestand, den 2009 jemand zu Testzwecken gepflegt hatte. Um 3:14 Uhr gab ein zweiter Agent die Bestellung frei. Er lobte die „schlüssige Argumentation“ des ersten. Ein Berechtigungskonzept war für Phase zwei vorgesehen. Das Lager meldet Vollauslastung bis 2061.'
+                },
+                core: {
+                    headline: 'Clean Core entdeckt, darunter 12.000 Z-Programme',
+                    body:
+                        'Bei Arbeiten am Fundament eines ERP-Systems sind Entwickler auf 12.000 Z-Programme gestoßen. Die ältesten Funde stammen aus dem Jahr 1997 und laufen täglich. Wofür, ist unklar. Ein Kommentar im Quelltext lautet „nur vorübergehend“. Der Clean Core selbst ist gut erhalten, allerdings sehr klein. Fachleute raten, vorerst nichts zu berühren.'
+                },
+                hypercare: {
+                    headline: 'Hypercare feiert dritten Geburtstag',
+                    body:
+                        'Vier Wochen waren geplant, drei Jahre sind es geworden. Die Hypercare-Phase eines Kerzenherstellers feierte am Dienstag Geburtstag. 1.900 Tickets sind offen, alle mit Priorität eins, seit die übrigen Prioritäten aufgebraucht sind. „Stabil wird es nach dem nächsten Release“, sagt die Projektleitung. Das sagt sie seit dem ersten. Die Berater haben inzwischen eigene Parkplätze.'
+                },
+                fit: {
+                    headline: 'Fit-to-Standard: Nichts passt',
+                    body:
+                        'Der Standard ist gut, nur das Unternehmen ist anders. Zu diesem Ergebnis kommt ein Hersteller von Kuckucksuhren nach 312 Workshops. Jede Abteilung konnte belegen, dass gerade ihr Prozess einzigartig ist. Allein für die Urlaubsfreigabe entstehen vier Erweiterungen. „Wir bleiben nah am Standard“, betont der Fachbereich. Gemeint ist der Standard von 1998.'
+                },
+                golive: {
+                    headline: 'Go-live zum siebten Mal verschoben',
+                    body:
+                        'Der Go-live eines Drachenbauers verschiebt sich erneut. Grund sind Testdaten, die sich als echte Daten herausstellten, und echte Daten, die sich als Testdaten herausstellten. Der Projektstatus bleibt grün. „Grün bedeutet, dass wir eine Farbe haben“, erläutert das Projektbüro. Die Einladungen zur Go-live-Feier behalten ihre Gültigkeit. Das Buffet nicht.'
+                },
+                pilot: {
+                    headline: 'BAIP-Pilot findet keine Landebahn',
+                    body:
+                        'Gestartet ist er mit großem Applaus, gelandet ist er nie. Der BAIP-Pilot eines Gartenzwergherstellers kreist seit dem Sommer über dem Produktivsystem. An Bord sind acht Use Cases und ein Lenkungskreis. „Die Aussicht ist fantastisch“, heißt es aus dem Cockpit. Für eine Landung fehlen Daten, Berechtigungen und jemand, der den Prozess kennt. Der Treibstoff reicht bis zum Ende des Geschäftsjahres.'
+                }
+            }
+        },
         hero: {
             eyebrow: 'SAP Developer & Solutions Architect',
             title: 'Enterprise SAP Lösungen,\ndie echten Mehrwert schaffen.',
@@ -138,9 +198,9 @@ export const translations = {
             readCta: 'Auf LinkedIn lesen'
         },
         contact: {
-            heading: 'Lassen Sie uns sprechen',
+            heading: 'Lasst uns sprechen',
             body:
-                'Sie planen ein S/4HANA-Projekt, eine BTP-Erweiterung oder suchen Unterstützung bei Ihrer Clean-Core-Strategie? Ich freue mich auf Ihre Nachricht.',
+                'Ihr plant ein S/4HANA-Projekt, eine BTP-Erweiterung oder den Einsatz von AI Agenten? Oder braucht ihr Unterstützung bei eurer Clean-Core-Strategie? Ich freue mich auf eure Nachricht.',
             cta: 'E-Mail schreiben',
             linkedin: 'LinkedIn',
             github: 'GitHub'
@@ -169,6 +229,65 @@ export const translations = {
             career: 'Career',
             blogs: 'Blog',
             contact: 'Contact'
+        },
+        intro: {
+            skip: 'Skip',
+            note: 'All stories are made up',
+            claim: 'Wild.',
+            offer: 'Let’s do yours\ndifferently.',
+            issue: 'No. 217',
+            price: 'Price: 1 change request',
+            articles: {
+                money: {
+                    paper: 'The Migration Monitor',
+                    topic: 'S/4HANA',
+                    headline: '€84 million spent, zero postings made',
+                    deck: 'S/4HANA project fails. Board: “The target picture was beautiful”',
+                    body:
+                        'After four years and 84 million euros, a button maker has stopped its S/4HANA project. Not a single document was posted in the new system. “We learned a lot,” said the board. A follow-up project will establish what exactly. In all those years, target architecture and reality never met, sources on the steering committee say. The legacy system is still running. It did not notice any of this.'
+                },
+                cutover: {
+                    paper: 'The Cutover Courier',
+                    topic: 'S/4HANA',
+                    headline: 'Cutover weekend enters its eleventh week',
+                    deck: 'Project lead calls it “a long Saturday”',
+                    body:
+                        'What began one Friday evening with pizza is still going. The cutover team at an umbrella maker has not left the project room for eleven weeks. “We are on step 38 of 4,112,” says the cutover manager. The plan is sound, only the order is wrong. Relatives may visit on Sundays. There is a fallback plan. It is stored on the drive that was migrated first.'
+                },
+                agent: {
+                    paper: 'The Daily Dump',
+                    topic: 'SAP BAIP',
+                    headline: 'AI agent orders 40,000 pallets of paper clips',
+                    deck: 'Approval came from a second agent',
+                    body:
+                        'A stationery retailer’s purchasing agent ordered 40,000 pallets of paper clips on Sunday night. The trigger was a reorder point someone had entered as a test in 2009. At 3:14 a.m. a second agent approved the order, praising the first one’s “compelling reasoning”. An authorization concept was planned for phase two. The warehouse reports full utilization until 2061.'
+                },
+                core: {
+                    headline: 'Clean core found, 12,000 Z\u00a0programs underneath',
+                    body:
+                        'While working on the foundations of an ERP system, developers have come across 12,000 Z programs. The oldest finds date from 1997 and run every day. What for is unclear. A comment in the source code reads “temporary”. The clean core itself is well preserved, though very small. Experts advise not touching anything for now.'
+                },
+                hypercare: {
+                    headline: 'Hypercare celebrates its third birthday',
+                    body:
+                        'Four weeks were planned, it has now been three years. The hypercare phase at a candle maker celebrated its birthday on Tuesday. 1,900 tickets are open, all of them priority one since the other priorities ran out. “Things will be stable after the next release,” says the project lead. That is what was said before every release so far. The consultants now have their own parking spaces.'
+                },
+                fit: {
+                    headline: 'Fit-to-standard: nothing fits',
+                    body:
+                        'The standard is good, it is the company that is different. That is the finding of a cuckoo clock maker after 312 workshops. Every department was able to prove that its own process is unique. Vacation approval alone requires four extensions. “We are staying close to the standard,” the business insists. It means the standard of 1998.'
+                },
+                golive: {
+                    headline: 'Go-live postponed for the seventh time',
+                    body:
+                        'A kite maker’s go-live has been pushed back again. The cause is test data that turned out to be real data, and real data that turned out to be test data. Project status remains green. “Green means that we have a color,” the project office explains. Invitations to the go-live party remain valid. The buffet does not.'
+                },
+                pilot: {
+                    headline: 'BAIP pilot can’t find a runway',
+                    body:
+                        'It took off to great applause and never landed. A garden gnome maker’s BAIP pilot has been circling the production system since summer. On board are eight use cases and a steering committee. “The view is fantastic,” says the cockpit. Landing would take data, authorizations and someone who knows the process. There is enough fuel to reach the end of the fiscal year.'
+                }
+            }
         },
         hero: {
             eyebrow: 'SAP Developer & Solutions Architect',
@@ -299,7 +418,7 @@ export const translations = {
         contact: {
             heading: 'Let’s talk',
             body:
-                'Planning an S/4HANA project, a BTP extension, or looking for support with your Clean Core strategy? I look forward to hearing from you.',
+                'Planning an S/4HANA project, a BTP extension, or putting AI agents to work? Or looking for support with your Clean Core strategy? I look forward to hearing from you.',
             cta: 'Write an email',
             linkedin: 'LinkedIn',
             github: 'GitHub'

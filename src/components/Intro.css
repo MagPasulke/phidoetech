@@ -1,0 +1,247 @@
+/* Ohne reservierten Platz spränge die Seite, wenn die Bildlaufleiste zurückkommt. */
+html.is-intro {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+.intro {
+    --page-w: min(84vw, 62vh);
+
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    color: var(--color-ink);
+}
+
+.intro--leaving {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.intro__stage {
+    position: absolute;
+    inset: 0;
+    background: var(--color-ink);
+}
+
+.intro__skip,
+.intro__note {
+    position: absolute;
+    z-index: 1;
+    bottom: clamp(1rem, 3vh, 2rem);
+}
+
+.intro__skip {
+    right: var(--gutter);
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: 500 var(--text-small) / 1.3 var(--font-sans);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.intro__skip:hover {
+    background: var(--color-bg-subtle);
+}
+
+.intro__skip:focus-visible {
+    outline-color: var(--color-surface);
+}
+
+.intro__note {
+    left: var(--gutter);
+    max-width: calc(100% - 2 * var(--gutter) - 8.5rem);
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    line-height: 1.4;
+}
+
+/* ---------- Titelseiten ---------- */
+
+.intro__page {
+    container-type: inline-size;
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    width: var(--page-w);
+    aspect-ratio: 0.72;
+    margin: calc(var(--page-w) / -1.44) 0 0 calc(var(--page-w) / -2);
+    rotate: var(--turn);
+    box-shadow: 0 0 2.5rem color-mix(in srgb, var(--color-ink) 28%, transparent);
+    visibility: hidden;
+    will-change: transform;
+}
+
+/* Drehung und Annäherung laufen getrennt: erst Wirbel, dann harter Halt. */
+.intro--playing .intro__page {
+    visibility: visible;
+    animation:
+        intro-spin 1.1s cubic-bezier(0.3, 0.55, 0.45, 1) var(--at) backwards,
+        intro-approach 1.1s cubic-bezier(0.45, 0.05, 0.35, 1) var(--at) backwards;
+}
+
+@keyframes intro-spin {
+    from {
+        rotate: calc(var(--turn) - 540deg);
+    }
+}
+
+@keyframes intro-approach {
+    from {
+        scale: 0;
+    }
+}
+
+/* ---------- Das eigene Blatt ---------- */
+
+.intro__page--own {
+    rotate: none;
+}
+
+/* Kein Wirbel: Es kommt gerade von unten und liegt sofort ruhig. */
+.intro--playing .intro__page--own {
+    animation: intro-arrive 0.7s cubic-bezier(0.2, 0.75, 0.25, 1) var(--at) backwards;
+}
+
+@keyframes intro-arrive {
+    from {
+        translate: 0 100vh;
+    }
+}
+
+.intro__sheet {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 5.5cqi 6cqi 6cqi;
+    background: var(--color-bg);
+    font-family: var(--font-serif);
+}
+
+.intro__masthead {
+    padding-bottom: 3cqi;
+    border-bottom: 1px solid var(--color-ink);
+    line-height: 1;
+}
+
+.intro__mark {
+    font-size: 9cqi;
+    letter-spacing: -0.04em;
+}
+
+/* Erster Schlag */
+.intro__claim {
+    margin: 6cqi 0 0 -0.02em;
+    font-size: 40cqi;
+    line-height: 0.84;
+    letter-spacing: -0.05em;
+}
+
+/* Zweiter Schlag */
+.intro__offer {
+    margin-top: 2cqi;
+    font-size: 10.2cqi;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: pre;
+}
+
+.intro__offer:lang(en) {
+    font-size: 12.5cqi;
+}
+
+.intro--playing .intro__offer {
+    animation: intro-offer 0.25s ease-out var(--offer-at) backwards;
+}
+
+@keyframes intro-offer {
+    from {
+        opacity: 0;
+        translate: 0 0.25em;
+    }
+}
+
+/* Porträt wie im Hero, verkleinert */
+.intro__photo {
+    --photo-radius: calc(var(--radius-md) * 0.4);
+
+    position: relative;
+    width: 33.7cqi;
+    margin: auto 2.4cqi 2.4cqi auto;
+}
+
+.intro__photo::before {
+    content: '';
+    position: absolute;
+    inset: 2.4cqi -2.4cqi -2.4cqi 2.4cqi;
+    border-radius: var(--photo-radius);
+    background: var(--color-beige);
+}
+
+.intro__photo img,
+.intro__fly--portrait {
+    object-fit: cover;
+    object-position: 50% 0;
+    filter: grayscale(0.35) sepia(0.06) contrast(1.02);
+}
+
+.intro__photo img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--photo-radius);
+}
+
+@media (max-width: 640px) {
+    .intro__photo img {
+        aspect-ratio: 1;
+    }
+}
+
+/* ---------- Umbau zur Homepage ---------- */
+
+/* Liegt unter dem eigenen Blatt und wächst von dessen Größe über das ganze Fenster. */
+.intro__cover {
+    position: absolute;
+    inset: 0;
+    background: var(--color-bg);
+}
+
+/* Marke und Porträt liegen schon am Ziel und kommen per transform vom Blatt dorthin. */
+.intro__fly {
+    position: absolute;
+}
+
+.intro__fly--portrait {
+    border-radius: var(--radius-md);
+}
+
+.intro__cover,
+.intro__fly {
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.intro--growing .intro__page--own {
+    box-shadow: none;
+}
+
+/* Die Originale verschwinden erst, wenn die Kopien sicher gemalt sind. Sonst fehlt das Porträt kurz. */
+.intro--growing .intro__mark,
+.intro--growing .intro__photo {
+    visibility: hidden;
+    transition: visibility 0s 60ms;
+}
+
+.intro--growing .intro__skip,
+.intro--growing .intro__note {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
