@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Intro from './components/Intro.jsx';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import Pillars from './components/Pillars.jsx';
@@ -56,6 +57,7 @@ export default function App() {
 
     return (
         <>
+            <Intro />
             <Header />
             {Page ? (
                 <Page />

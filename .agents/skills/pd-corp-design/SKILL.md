@@ -71,13 +71,14 @@ Guiding feeling: **a well-set printed document — quiet, precise, generous whit
 ### 1.6 Motion
 
 - Gentle fade-in on scroll (12px, 600ms), hover changes at 0.2s. Content must be visible without motion.
+- **One exception, the web intro** (`Intro.jsx`): invented front pages whirl in, then the PD sheet glides in calm and straight and becomes the homepage. The contrast is the point. About nine seconds, always skippable, never with reduced motion. Sheets may cast a shadow here, nowhere else. No further show effects.
 
 ### 1.7 Tone of voice
 
 - **German:** professional, precise, self-assured, **not arrogant**. Partnerschaftlich, "auf Augenhöhe".
 - Short, active sentences. Spell technical terms (ABAP, RAP, CAP, BTP, Fiori) correctly and consistently.
 - **English:** idiomatic and equally concise, not word-for-word.
-- No marketing fluff, no invented facts, figures or references.
+- No marketing fluff, no invented facts, figures or references. Only exception: the satire on the intro's front pages, obviously absurd and visibly labelled as made up.
 - Bilingual by default (DE/EN), keep both in sync.
 
 ### 1.8 Quick recipe for a slide or document

@@ -1,0 +1,143 @@
+/* Alle Maße hängen an der Blattbreite (cqi), die Seite skaliert als Ganzes.
+   Das umgebende Element braucht dafür container-type: inline-size. */
+.front-page {
+    --newsprint: color-mix(in srgb, var(--color-pattern) 32%, var(--color-surface));
+
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 3.6cqi 5cqi 0;
+    overflow: hidden;
+    background: var(--newsprint);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    line-height: 1.2;
+    hyphens: auto;
+}
+
+.front-page__masthead {
+    border-bottom: 0.6cqi solid var(--color-ink);
+}
+
+.front-page__name {
+    padding-bottom: 1.8cqi;
+    font-size: 9cqi;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.front-page__meta {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.9cqi;
+    border-top: 1px solid var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 1.9cqi;
+    line-height: 1.3;
+}
+
+.front-page__topic {
+    margin-top: 3cqi;
+    font: 600 2.5cqi / 1.2 var(--font-sans);
+}
+
+.front-page__headline,
+.front-page__deck,
+.front-page__title {
+    text-wrap: balance;
+    hyphens: manual;
+}
+
+.front-page__headline,
+.front-page__title {
+    word-spacing: 0.04em;
+}
+
+.front-page__headline {
+    margin-top: 2cqi;
+    font-size: 13cqi;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+}
+
+.front-page__deck {
+    margin-top: 2.6cqi;
+    font-size: 4.1cqi;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+}
+
+.front-page__lead {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 3.4cqi;
+    margin-top: 3.4cqi;
+    padding-top: 3.4cqi;
+    border-top: 1px solid var(--color-ink);
+    font-size: 2.45cqi;
+    line-height: 1.32;
+    text-align: justify;
+}
+
+/* Läuft unten aus dem Blatt wie bei einer gefalteten Zeitung */
+.front-page__more {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 3.4cqi;
+    flex: 1;
+    min-height: 0;
+    margin-top: 3.4cqi;
+    padding-top: 2.6cqi;
+    border-top: 1px solid var(--color-ink);
+    font-size: 2.2cqi;
+    line-height: 1.32;
+    text-align: justify;
+}
+
+.front-page__title {
+    margin-bottom: 1.6cqi;
+    font-size: 4.2cqi;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-align: left;
+}
+
+/* ---------- Pressezeichnung ---------- */
+
+.front-page__drawing {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-ink);
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.front-page__drawing pattern {
+    fill: var(--color-ink);
+    stroke: none;
+}
+
+.front-page__tone {
+    stroke: none;
+    opacity: 0.55;
+}
+
+.front-page__paper {
+    fill: var(--newsprint);
+    stroke: none;
+}
+
+.front-page__fine {
+    stroke-width: 1.8;
+}
+
+.front-page__dashed {
+    stroke-width: 2.4;
+    stroke-dasharray: 9 9;
+}
