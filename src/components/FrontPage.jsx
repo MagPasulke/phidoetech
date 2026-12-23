@@ -50,17 +50,14 @@ function PressDrawing({ name }) {
 // Titelseite einer erfundenen Zeitung für das Intro: Kopf, Aufmacher und zwei kleine Meldungen.
 // Bewusst ohne Überschriften-Elemente, die Satire gehört nicht in die Gliederung der Seite.
 export default function FrontPage({ id, more }) {
-    const { issue, price, articles } = useLanguage().t.intro;
+    const { issue, articles } = useLanguage().t.intro;
     const { paper, topic, headline, deck, body } = articles[id];
 
     return (
         <div className="front-page">
             <div className="front-page__masthead">
                 <p className="front-page__name">{paper}</p>
-                <p className="front-page__meta">
-                    <span>{issue}</span>
-                    <span>{price}</span>
-                </p>
+                <p className="front-page__meta">{issue}</p>
             </div>
             <p className="front-page__topic">{topic}</p>
             <p className="front-page__headline">{headline}</p>

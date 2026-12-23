@@ -29,8 +29,6 @@
 }
 
 .front-page__meta {
-    display: flex;
-    justify-content: space-between;
     padding-block: 0.9cqi;
     border-top: 1px solid var(--color-ink);
     font-family: var(--font-mono);
