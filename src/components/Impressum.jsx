@@ -1,13 +1,7 @@
 import { useLanguage } from '../i18n/LanguageContext.jsx';
+import { owner } from '../i18n/translations.js';
 import Icon from './Icon.jsx';
 import './Impressum.css';
-
-const NAME = 'Philipp Dölker';
-const STREET = 'Oberer Höhenweg 40';
-const CITY = '72250 Freudenstadt';
-const EMAIL = 'pd@philippdoelker.de';
-const PHONE = '+49 176 30792194';
-const PHONE_HREF = '+4917630792194';
 
 export default function Impressum() {
     const { t } = useLanguage();
@@ -29,19 +23,19 @@ export default function Impressum() {
                     <div className="grid impressum__row">
                         <dt className="meta">{t.impressum.providerLabel}</dt>
                         <dd>
-                            {NAME}
+                            {owner.name}
                             <br />
-                            {STREET}
+                            {owner.street}
                             <br />
-                            {CITY}
+                            {owner.city}
                         </dd>
                     </div>
                     <div className="grid impressum__row">
                         <dt className="meta">{t.impressum.contactLabel}</dt>
                         <dd>
-                            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                            <a href={`mailto:${owner.email}`}>{owner.email}</a>
                             <br />
-                            <a href={`tel:${PHONE_HREF}`}>{PHONE}</a>
+                            <a href={`tel:${owner.phoneHref}`}>{owner.phone}</a>
                         </dd>
                     </div>
                 </dl>

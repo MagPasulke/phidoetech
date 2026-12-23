@@ -7,7 +7,14 @@ import Strength from './components/Strength.jsx';
 import Blogs from './components/Blogs.jsx';
 import Contact from './components/Contact.jsx';
 import Impressum from './components/Impressum.jsx';
+import Datenschutz from './components/Datenschutz.jsx';
 import Footer from './components/Footer.jsx';
+
+// Eigene Seiten je Route, alles andere zeigt die Startseite.
+const PAGES = {
+    '/impressum': Impressum,
+    '/datenschutz': Datenschutz
+};
 
 // Nur Hashes mit führendem Slash sind Routen (#/impressum). Ankerlinks wie
 // #career bleiben davon unberührt – sonst würde jeder Nav-Klick die Seite neu
@@ -31,11 +38,11 @@ function useRoute() {
 
 export default function App() {
     const route = useRoute();
-    const isImpressum = route === '/impressum';
+    const Page = PAGES[route];
 
     useEffect(() => {
-        // Anker selbst anspringen: Beim Direktaufruf (/#career) und beim Wechsel aus dem
-        // Impressum gibt es das Ziel erst nach dem Rendern, der Browser findet es nicht.
+        // Anker selbst anspringen: Beim Direktaufruf (/#career) und beim Wechsel von einer
+        // eigenen Seite gibt es das Ziel erst nach dem Rendern, der Browser findet es nicht.
         const { hash } = window.location;
         const target =
             hash && !hash.startsWith('#/') ? document.getElementById(hash.slice(1)) : null;
@@ -45,13 +52,13 @@ export default function App() {
         } else {
             window.scrollTo({ top: 0, behavior: 'instant' });
         }
-    }, [isImpressum]);
+    }, [Page]);
 
     return (
         <>
             <Header />
-            {isImpressum ? (
-                <Impressum />
+            {Page ? (
+                <Page />
             ) : (
                 <main>
                     <Hero />

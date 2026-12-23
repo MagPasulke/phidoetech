@@ -29,7 +29,7 @@ src/
   App.jsx                      Seitengerüst: Routing, Ankersprünge, Section-Reihenfolge
   i18n/
     LanguageContext.jsx        LanguageProvider + useLanguage()-Hook, Default-Sprache 'de'
-    translations.js            ALLE Texte (de/en) + Blogartikel, Single Source of Truth
+    translations.js            ALLE Texte (de/en) + Kontaktdaten + Blogartikel, Single Source of Truth
   components/                  je .jsx + .css, in Seitenreihenfolge
     Header                     Sticky-Nav, Marke, Ankerlinks, Sprach-Toggle
     Hero                       Überschrift über volle Breite, Fakten links, Porträt rechts
@@ -38,8 +38,9 @@ src/
     Stations                   Werdegang als Register, neueste Station zuerst, mit Jahresleiste
     Blogs                      LinkedIn-Artikel als Liste mit Themenfilter
     Contact                    CTA (E-Mail) + Social-Links (LinkedIn, GitHub)
-    Footer                     Marke, Copyright, Impressum-Link
+    Footer                     Marke, Copyright, Links zu Impressum und Datenschutz
     Impressum                  Eigene Seite unter der Hash-Route #/impressum
+    Datenschutz                Eigene Seite unter der Hash-Route #/datenschutz
     Icon                       Inline-SVG-Icons (Phosphor + Markenzeichen)
     Illustration               Eigene Strichzeichnungen zu den Schwerpunkten
     Reveal                     Einblenden beim Scrollen
@@ -63,7 +64,7 @@ src/
 ## Inhalte & i18n
 
 - **Niemals Texte in Komponenten hardcoden.** Alle sichtbaren Strings gehören nach `translations.js` unter `de` und `en` — beide Sprachen immer parallel pflegen.
-- Struktur der Übersetzungen spiegelt die Sektionen (`nav`, `hero`, `strength`, `pillars`, `career`, `blogs`, `contact`, `impressum`, `footer`).
+- Struktur der Übersetzungen spiegelt die Sektionen (`nav`, `hero`, `strength`, `pillars`, `career`, `blogs`, `contact`, `impressum`, `datenschutz`, `footer`).
 - Aufzählungen/Listen als Arrays (`hero.modules`, `hero.stats`, `strength.steps`, `pillars.*.items`, `career.stations`) und im JSX per `.map()` rendern.
 - Zugriff im Component: `const { t } = useLanguage();` → `t.hero.lead`.
 - Default-Sprache ist **Deutsch** (`getInitialLang` in `LanguageContext.jsx`).

@@ -12,9 +12,14 @@ export default function Footer() {
                 <p>
                     © {year} · {t.footer.rights}
                 </p>
-                <a className="site-footer__link" href="#/impressum">
-                    {t.footer.impressum}
-                </a>
+                <div className="site-footer__legal">
+                    <a className="site-footer__link" href="#/impressum">
+                        {t.footer.impressum}
+                    </a>
+                    <a className="site-footer__link" href="#/datenschutz">
+                        {t.footer.datenschutz}
+                    </a>
+                </div>
             </div>
         </footer>
     );
